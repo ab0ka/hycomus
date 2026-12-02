@@ -1,0 +1,44 @@
+{
+  "name": "Popularity",
+  "config": {
+    "model": "popularity",
+    "dim": 64,
+    "p_drop": 0.3,
+    "lr": 0.001,
+    "weight_decay": 1e-05,
+    "batch_size": 1024,
+    "epochs": 60,
+    "patience": 5,
+    "n_neg": 4,
+    "loss": "bpr",
+    "fusion": "attention",
+    "use_cf": true,
+    "use_content": true,
+    "ssl_epochs": 20,
+    "ssl_tau": 0.2,
+    "grad_clip": 5.0,
+    "n_layers": 3,
+    "k": 10,
+    "n_candidates": 100,
+    "eval_mode": "full",
+    "seed": 42,
+    "tag": "Popularity",
+    "extra": {}
+  },
+  "train_seconds": 0.0,
+  "test": {
+    "HR@10": 0.08651551312649165,
+    "NDCG@10": 0.047377880936424976,
+    "MRR": 0.043788202452739906,
+    "Coverage@10": 0.006511829824180595,
+    "Novelty@10": 7.431854123533772
+  },
+  "cold": {
+    "HR@10": 0.025906735751295335,
+    "NDCG@10": 0.015869893796926923,
+    "MRR": 0.02164872878024198,
+    "Coverage@10": 0.09941393531582375,
+    "Novelty@10": 16.092550696570957
+  },
+  "history": []
+}

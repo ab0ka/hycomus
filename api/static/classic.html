@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HyCoMus ұсыныстар</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1c1b19;--mut:#6b6762;--acc:#8a5a2b;--line:#e2ddd4;--card:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171614;--fg:#ece8e1;--mut:#a39e96;--acc:#d8a362;--line:#322f2b;--card:#201e1b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:36px 16px 80px}
+h1{font-size:24px;margin:0 0 4px}
+p.sub{color:var(--mut);margin:0 0 24px;font-size:14px}
+form{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+input,select,button{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+button{background:var(--acc);color:#fff;border-color:var(--acc);cursor:pointer}
+button:hover{opacity:.9}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0;display:flex;gap:12px;align-items:center}
+.rank{font-weight:700;color:var(--acc);min-width:28px}
+.meta{flex:1;min-width:0}
+.name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.expl{font-size:13px;color:var(--mut)}
+.bar{width:110px;height:8px;background:var(--line);border-radius:4px;overflow:hidden;flex-shrink:0}
+.bar i{display:block;height:100%;background:var(--acc)}
+.err{color:#c0392b;font-size:14px}
+.legend{font-size:12.5px;color:var(--mut);margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>HyCoMus — музыкалық ұсыныстар</h1>
+<p class="sub">Гибридті сүзгілеу және контентті талдау негізіндегі ұсыныс жүйесінің прототипі</p>
+
+<form id="f">
+  <select id="mode">
+    <option value="recommend">Пайдаланушыға ұсыныс</option>
+    <option value="similar">Ұқсас тректер (cold start)</option>
+  </select>
+  <input id="id" type="number" min="0" value="0" required style="width:120px">
+  <input id="k" type="number" min="1" max="50" value="10" style="width:80px">
+  <button type="submit">Көрсету</button>
+</form>
+<div id="err" class="err"></div>
+<div id="out"></div>
+<div class="legend">Жолақ — CF тармағының салмағы α<sub>CF</sub>: ұзын болса, ұсыныс ұқсас тыңдаушылардың мінез-құлқына, қысқа болса треккің мазмұндық сипаттамаларына сүйенеді.</div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+$('#f').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('#err').textContent = '';
+  $('#out').innerHTML = '<p style="color:var(--mut)">Жүктелуде…</p>';
+  const mode = $('#mode').value;
+  const key = mode === 'recommend' ? 'user_id' : 'item_id';
+  try {
+    const r = await fetch(`/${mode}?${key}=${$('#id').value}&k=${$('#k').value}`);
+    if (!r.ok) throw new Error((await r.json()).detail || r.statusText);
+    const data = await r.json();
+    $('#out').innerHTML = data.map((d, n) => {
+      const w = d.cf_weight == null ? null : Math.round(d.cf_weight * 100);
+      return `<div class="item"><div class="rank">${n + 1}</div>
+        <div class="meta"><div class="name">${d.name}</div>
+        <div class="expl">${d.explanation} · ұпай ${d.score.toFixed(3)}</div></div>
+        ${w == null ? '' : `<div class="bar" title="α_CF = ${w}%"><i style="width:${w}%"></i></div>`}
+      </div>`;
+    }).join('');
+  } catch (ex) {
+    $('#out').innerHTML = '';
+    $('#err').textContent = 'Қате: ' + ex.message;
+  }
+});
+</script>
+</body>
+</html>

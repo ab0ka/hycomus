@@ -1,0 +1,600 @@
+{
+  "Popularity": {
+    "HR@10": {
+      "mean": 0.0865,
+      "std": 0.0
+    },
+    "NDCG@10": {
+      "mean": 0.0474,
+      "std": 0.0
+    },
+    "MRR": {
+      "mean": 0.0438,
+      "std": 0.0
+    },
+    "Coverage@10": {
+      "mean": 0.0065,
+      "std": 0.0
+    },
+    "Novelty@10": {
+      "mean": 7.4319,
+      "std": 0.0
+    },
+    "cold_HR@10": {
+      "mean": 0.0259,
+      "std": 0.0
+    },
+    "cold_NDCG@10": {
+      "mean": 0.0159,
+      "std": 0.0
+    },
+    "cold_MRR": {
+      "mean": 0.0216,
+      "std": 0.0
+    },
+    "cold_Coverage@10": {
+      "mean": 0.0994,
+      "std": 0.0
+    },
+    "cold_Novelty@10": {
+      "mean": 16.0926,
+      "std": 0.0
+    },
+    "seconds": {
+      "mean": 0.0,
+      "std": 0.0
+    }
+  },
+  "ItemKNN": {
+    "HR@10": {
+      "mean": 0.2488,
+      "std": 0.0
+    },
+    "NDCG@10": {
+      "mean": 0.1512,
+      "std": 0.0
+    },
+    "MRR": {
+      "mean": 0.1357,
+      "std": 0.0
+    },
+    "Coverage@10": {
+      "mean": 0.3842,
+      "std": 0.0
+    },
+    "Novelty@10": {
+      "mean": 9.5948,
+      "std": 0.0
+    },
+    "cold_HR@10": {
+      "mean": 0.0259,
+      "std": 0.0
+    },
+    "cold_NDCG@10": {
+      "mean": 0.0159,
+      "std": 0.0
+    },
+    "cold_MRR": {
+      "mean": 0.0216,
+      "std": 0.0
+    },
+    "cold_Coverage@10": {
+      "mean": 0.0994,
+      "std": 0.0
+    },
+    "cold_Novelty@10": {
+      "mean": 16.0926,
+      "std": 0.0
+    },
+    "seconds": {
+      "mean": 0.5,
+      "std": 0.0
+    }
+  },
+  "Item2Vec": {
+    "HR@10": {
+      "mean": 0.0996,
+      "std": 0.0
+    },
+    "NDCG@10": {
+      "mean": 0.0488,
+      "std": 0.0
+    },
+    "MRR": {
+      "mean": 0.0435,
+      "std": 0.0
+    },
+    "Coverage@10": {
+      "mean": 0.0601,
+      "std": 0.0
+    },
+    "Novelty@10": {
+      "mean": 8.9687,
+      "std": 0.0
+    },
+    "cold_HR@10": {
+      "mean": 0.0674,
+      "std": 0.0
+    },
+    "cold_NDCG@10": {
+      "mean": 0.0273,
+      "std": 0.0
+    },
+    "cold_MRR": {
+      "mean": 0.024,
+      "std": 0.0
+    },
+    "cold_Coverage@10": {
+      "mean": 0.0085,
+      "std": 0.0
+    },
+    "cold_Novelty@10": {
+      "mean": 16.0926,
+      "std": 0.0
+    },
+    "seconds": {
+      "mean": 26.0,
+      "std": 0.0
+    }
+  },
+  "BPR-MF": {
+    "HR@10": {
+      "mean": 0.2578,
+      "std": 0.0
+    },
+    "NDCG@10": {
+      "mean": 0.1508,
+      "std": 0.0
+    },
+    "MRR": {
+      "mean": 0.1317,
+      "std": 0.0
+    },
+    "Coverage@10": {
+      "mean": 0.1695,
+      "std": 0.0
+    },
+    "Novelty@10": {
+      "mean": 9.1092,
+      "std": 0.0
+    },
+    "cold_HR@10": {
+      "mean": 0.0259,
+      "std": 0.0
+    },
+    "cold_NDCG@10": {
+      "mean": 0.0159,
+      "std": 0.0
+    },
+    "cold_MRR": {
+      "mean": 0.0216,
+      "std": 0.0
+    },
+    "cold_Coverage@10": {
+      "mean": 0.0994,
+      "std": 0.0
+    },
+    "cold_Novelty@10": {
+      "mean": 16.0926,
+      "std": 0.0
+    },
+    "seconds": {
+      "mean": 113.0,
+      "std": 0.0
+    }
+  },
+  "LightGCN": {
+    "HR@10": {
+      "mean": 0.1909,
+      "std": 0.0
+    },
+    "NDCG@10": {
+      "mean": 0.1141,
+      "std": 0.0
+    },
+    "MRR": {
+      "mean": 0.1038,
+      "std": 0.0
+    },
+    "Coverage@10": {
+      "mean": 0.0721,
+      "std": 0.0
+    },
+    "Novelty@10": {
+      "mean": 8.5285,
+      "std": 0.0
+    },
+    "cold_HR@10": {
+      "mean": 0.0259,
+      "std": 0.0
+    },
+    "cold_NDCG@10": {
+      "mean": 0.0159,
+      "std": 0.0
+    },
+    "cold_MRR": {
+      "mean": 0.0216,
+      "std": 0.0
+    },
+    "cold_Coverage@10": {
+      "mean": 0.0994,
+      "std": 0.0
+    },
+    "cold_Novelty@10": {
+      "mean": 16.0926,
+      "std": 0.0
+    },
+    "seconds": {
+      "mean": 662.9,
+      "std": 0.0
+    }
+  },
+  "HyCoMus": {
+    "HR@10": {
+      "mean": 0.216,
+      "std": 0.0
+    },
+    "NDCG@10": {
+      "mean": 0.1231,
+      "std": 0.0
+    },
+    "MRR": {
+      "mean": 0.1095,
+      "std": 0.0
+    },
+    "Coverage@10": {
+      "mean": 0.2746,
+      "std": 0.0
+    },
+    "Novelty@10": {
+      "mean": 9.4908,
+      "std": 0.0
+    },
+    "cold_HR@10": {
+      "mean": 0.2902,
+      "std": 0.0
+    },
+    "cold_NDCG@10": {
+      "mean": 0.1501,
+      "std": 0.0
+    },
+    "cold_MRR": {
+      "mean": 0.1258,
+      "std": 0.0
+    },
+    "cold_Coverage@10": {
+      "mean": 0.0775,
+      "std": 0.0
+    },
+    "cold_Novelty@10": {
+      "mean": 16.0926,
+      "std": 0.0
+    },
+    "seconds": {
+      "mean": 378.8,
+      "std": 0.0
+    }
+  },
+  "HyCoMus-BCE": {
+    "HR@10": {
+      "mean": 0.2363,
+      "std": 0.0
+    },
+    "NDCG@10": {
+      "mean": 0.1372,
+      "std": 0.0
+    },
+    "MRR": {
+      "mean": 0.1223,
+      "std": 0.0
+    },
+    "Coverage@10": {
+      "mean": 0.2694,
+      "std": 0.0
+    },
+    "Novelty@10": {
+      "mean": 9.377,
+      "std": 0.0
+    },
+    "cold_HR@10": {
+      "mean": 0.2435,
+      "std": 0.0
+    },
+    "cold_NDCG@10": {
+      "mean": 0.1302,
+      "std": 0.0
+    },
+    "cold_MRR": {
+      "mean": 0.1137,
+      "std": 0.0
+    },
+    "cold_Coverage@10": {
+      "mean": 0.0851,
+      "std": 0.0
+    },
+    "cold_Novelty@10": {
+      "mean": 16.0926,
+      "std": 0.0
+    },
+    "seconds": {
+      "mean": 465.9,
+      "std": 0.0
+    }
+  },
+  "HyCoMus-CFonly": {
+    "HR@10": {
+      "mean": 0.2118,
+      "std": 0.0
+    },
+    "NDCG@10": {
+      "mean": 0.1267,
+      "std": 0.0
+    },
+    "MRR": {
+      "mean": 0.1135,
+      "std": 0.0
+    },
+    "Coverage@10": {
+      "mean": 0.3464,
+      "std": 0.0
+    },
+    "Novelty@10": {
+      "mean": 9.6365,
+      "std": 0.0
+    },
+    "cold_HR@10": {
+      "mean": 0.0104,
+      "std": 0.0
+    },
+    "cold_NDCG@10": {
+      "mean": 0.0048,
+      "std": 0.0
+    },
+    "cold_MRR": {
+      "mean": 0.0119,
+      "std": 0.0
+    },
+    "cold_Coverage@10": {
+      "mean": 0.0213,
+      "std": 0.0
+    },
+    "cold_Novelty@10": {
+      "mean": 16.0926,
+      "std": 0.0
+    },
+    "seconds": {
+      "mean": 77.3,
+      "std": 0.0
+    }
+  },
+  "HyCoMus-ContentOnly": {
+    "HR@10": {
+      "mean": 0.2512,
+      "std": 0.0
+    },
+    "NDCG@10": {
+      "mean": 0.1453,
+      "std": 0.0
+    },
+    "MRR": {
+      "mean": 0.127,
+      "std": 0.0
+    },
+    "Coverage@10": {
+      "mean": 0.3206,
+      "std": 0.0
+    },
+    "Novelty@10": {
+      "mean": 9.5139,
+      "std": 0.0
+    },
+    "cold_HR@10": {
+      "mean": 0.2539,
+      "std": 0.0
+    },
+    "cold_NDCG@10": {
+      "mean": 0.1178,
+      "std": 0.0
+    },
+    "cold_MRR": {
+      "mean": 0.0962,
+      "std": 0.0
+    },
+    "cold_Coverage@10": {
+      "mean": 0.0825,
+      "std": 0.0
+    },
+    "cold_Novelty@10": {
+      "mean": 16.0926,
+      "std": 0.0
+    },
+    "seconds": {
+      "mean": 478.7,
+      "std": 0.0
+    }
+  },
+  "HyCoMus-Concat": {
+    "HR@10": {
+      "mean": 0.2261,
+      "std": 0.0
+    },
+    "NDCG@10": {
+      "mean": 0.1323,
+      "std": 0.0
+    },
+    "MRR": {
+      "mean": 0.1173,
+      "std": 0.0
+    },
+    "Coverage@10": {
+      "mean": 0.3213,
+      "std": 0.0
+    },
+    "Novelty@10": {
+      "mean": 9.5826,
+      "std": 0.0
+    },
+    "cold_HR@10": {
+      "mean": 0.228,
+      "std": 0.0
+    },
+    "cold_NDCG@10": {
+      "mean": 0.1116,
+      "std": 0.0
+    },
+    "cold_MRR": {
+      "mean": 0.0984,
+      "std": 0.0
+    },
+    "cold_Coverage@10": {
+      "mean": 0.0768,
+      "std": 0.0
+    },
+    "cold_Novelty@10": {
+      "mean": 16.0926,
+      "std": 0.0
+    },
+    "seconds": {
+      "mean": 284.6,
+      "std": 0.0
+    }
+  },
+  "HyCoMus-noSSL": {
+    "HR@10": {
+      "mean": 0.2458,
+      "std": 0.0
+    },
+    "NDCG@10": {
+      "mean": 0.1439,
+      "std": 0.0
+    },
+    "MRR": {
+      "mean": 0.1276,
+      "std": 0.0
+    },
+    "Coverage@10": {
+      "mean": 0.3927,
+      "std": 0.0
+    },
+    "Novelty@10": {
+      "mean": 9.83,
+      "std": 0.0
+    },
+    "cold_HR@10": {
+      "mean": 0.228,
+      "std": 0.0
+    },
+    "cold_NDCG@10": {
+      "mean": 0.1244,
+      "std": 0.0
+    },
+    "cold_MRR": {
+      "mean": 0.1132,
+      "std": 0.0
+    },
+    "cold_Coverage@10": {
+      "mean": 0.0812,
+      "std": 0.0
+    },
+    "cold_Novelty@10": {
+      "mean": 16.0926,
+      "std": 0.0
+    },
+    "seconds": {
+      "mean": 577.7,
+      "std": 0.0
+    }
+  },
+  "HyCoMus-d32": {
+    "HR@10": {
+      "mean": 0.2375,
+      "std": 0.0
+    },
+    "NDCG@10": {
+      "mean": 0.1381,
+      "std": 0.0
+    },
+    "MRR": {
+      "mean": 0.1226,
+      "std": 0.0
+    },
+    "Coverage@10": {
+      "mean": 0.3338,
+      "std": 0.0
+    },
+    "Novelty@10": {
+      "mean": 9.7613,
+      "std": 0.0
+    },
+    "cold_HR@10": {
+      "mean": 0.2228,
+      "std": 0.0
+    },
+    "cold_NDCG@10": {
+      "mean": 0.1076,
+      "std": 0.0
+    },
+    "cold_MRR": {
+      "mean": 0.0933,
+      "std": 0.0
+    },
+    "cold_Coverage@10": {
+      "mean": 0.0805,
+      "std": 0.0
+    },
+    "cold_Novelty@10": {
+      "mean": 16.0926,
+      "std": 0.0
+    },
+    "seconds": {
+      "mean": 440.3,
+      "std": 0.0
+    }
+  },
+  "HyCoMus-d128": {
+    "HR@10": {
+      "mean": 0.2494,
+      "std": 0.0
+    },
+    "NDCG@10": {
+      "mean": 0.1492,
+      "std": 0.0
+    },
+    "MRR": {
+      "mean": 0.1326,
+      "std": 0.0
+    },
+    "Coverage@10": {
+      "mean": 0.4217,
+      "std": 0.0
+    },
+    "Novelty@10": {
+      "mean": 9.7908,
+      "std": 0.0
+    },
+    "cold_HR@10": {
+      "mean": 0.2487,
+      "std": 0.0
+    },
+    "cold_NDCG@10": {
+      "mean": 0.1258,
+      "std": 0.0
+    },
+    "cold_MRR": {
+      "mean": 0.1063,
+      "std": 0.0
+    },
+    "cold_Coverage@10": {
+      "mean": 0.0879,
+      "std": 0.0
+    },
+    "cold_Novelty@10": {
+      "mean": 16.0926,
+      "std": 0.0
+    },
+    "seconds": {
+      "mean": 1177.9,
+      "std": 0.0
+    }
+  }
+}

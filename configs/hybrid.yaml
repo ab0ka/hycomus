@@ -1,0 +1,20 @@
+# HyCoMus негізгі конфигурациясы
+model: hycomus
+dim: 64
+p_drop: 0.3
+lr: 0.001
+weight_decay: 0.00001
+batch_size: 1024
+epochs: 60
+patience: 5
+n_neg: 4
+loss: bpr            # bpr | bce
+fusion: attention    # attention | concat
+use_cf: true
+use_content: true
+ssl_epochs: 20
+ssl_tau: 0.2
+grad_clip: 5.0
+k: 10
+eval_mode: full      # қорытынды тест — толық каталог бойынша
+seed: 42

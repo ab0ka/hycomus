@@ -1,0 +1,44 @@
+{
+  "name": "ItemKNN",
+  "config": {
+    "model": "itemknn",
+    "dim": 64,
+    "p_drop": 0.3,
+    "lr": 0.001,
+    "weight_decay": 1e-05,
+    "batch_size": 1024,
+    "epochs": 60,
+    "patience": 5,
+    "n_neg": 4,
+    "loss": "bpr",
+    "fusion": "attention",
+    "use_cf": true,
+    "use_content": true,
+    "ssl_epochs": 20,
+    "ssl_tau": 0.2,
+    "grad_clip": 5.0,
+    "n_layers": 3,
+    "k": 10,
+    "n_candidates": 100,
+    "eval_mode": "full",
+    "seed": 42,
+    "tag": "ItemKNN",
+    "extra": {}
+  },
+  "train_seconds": 0.5,
+  "test": {
+    "HR@10": 0.24880668257756564,
+    "NDCG@10": 0.15124853102777816,
+    "MRR": 0.1356614893877956,
+    "Coverage@10": 0.3841979596266551,
+    "Novelty@10": 9.594841039487273
+  },
+  "cold": {
+    "HR@10": 0.025906735751295335,
+    "NDCG@10": 0.015869893796926923,
+    "MRR": 0.02164872878024198,
+    "Coverage@10": 0.09941393531582375,
+    "Novelty@10": 16.092550696570957
+  },
+  "history": []
+}

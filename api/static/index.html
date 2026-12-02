@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HyCoMus Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b0d;--side:#000;--panel:#141417;--panel2:#1c1c21;--hover:#26262d;
+  --fg:#f4f3f1;--mut:#a7a5ad;--dim:#6e6c75;--line:#2a2a31;
+  --acc:#1fd18a;--acc-ink:#04170f;--cf:#9a8cff;--cnt:#ffb547;--bad:#ff6b6b;
+  --r:10px;--player:84px;
+}
+:root[data-theme="light"]{
+  --bg:#f6f5f2;--side:#ebe9e4;--panel:#fff;--panel2:#f1efea;--hover:#e6e3dc;
+  --fg:#18171a;--mut:#5d5b63;--dim:#8d8a92;--line:#dedad2;
+  --acc:#0f9e66;--acc-ink:#fff;--cf:#6a58e8;--cnt:#d98a0b;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 Manrope,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr) 0;grid-template-rows:minmax(0,1fr) var(--player);height:100vh;column-gap:0;row-gap:8px;padding:8px}
+.app>.side{margin-right:8px}
+.app.np-open{grid-template-columns:232px minmax(0,1fr) 338px}
+.npp{grid-row:1;grid-column:3;overflow:auto;min-width:0;border-radius:var(--r);background:var(--panel);margin-left:8px}
+.app:not(.np-open) .npp{display:none}
+.npp-h{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 10px;font-weight:800}
+.npp-h button{color:var(--mut);width:30px;height:30px;border-radius:50%;display:grid;place-items:center}
+.npp-h button:hover{background:var(--panel2);color:var(--fg)}
+.npp-body{padding:0 16px 20px}
+.npp .cv{width:100%;aspect-ratio:1;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+.npp .cv span{font-size:54px}
+.npp h3{font-size:22px;margin:16px 0 2px;letter-spacing:-.4px;line-height:1.2}
+.npp .sub{color:var(--mut);font-size:13.5px}
+.tagchips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.tagchips span{background:var(--panel2);border-radius:99px;padding:3px 10px;font-size:12.5px;color:var(--mut)}
+.whybox{background:var(--panel2);border-radius:var(--r);padding:16px;margin-top:16px}
+.whybox h4{margin:0 0 12px;font-size:15px}
+.donut{width:108px;height:108px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;position:relative}
+.donut::after{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--panel2)}
+.donut b{position:relative;z-index:1;font-size:20px;text-align:center;line-height:1.1}
+.donut b small{display:block;font-size:11px;color:var(--mut);font-weight:600}
+.drow{display:flex;gap:16px;align-items:center}
+.dleg{font-size:13px;color:var(--mut);display:grid;gap:6px}
+.dleg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.whybox p{color:var(--mut);font-size:13.5px;margin:12px 0 0}
+.kv{display:flex;justify-content:space-between;font-size:13.5px;padding:9px 0;border-top:1px solid var(--line);color:var(--mut)}
+.kv b{color:var(--fg);font-variant-numeric:tabular-nums}
+@media (max-width:1200px){.app.np-open{grid-template-columns:232px minmax(0,1fr) 0}.app .npp{display:none}}
+
+/* ---------- sidebar ---------- */
+.side{grid-row:1;display:flex;flex-direction:column;gap:8px;min-height:0}
+.box{background:var(--panel);border-radius:var(--r)}
+.brand{padding:18px 20px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.3px}
+.logo{width:30px;height:30px;border-radius:50%;background:conic-gradient(var(--cf) 0 62%,var(--cnt) 62% 100%);display:grid;place-items:center}
+.logo::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--panel)}
+.nav{padding:8px}
+.nav button{display:flex;align-items:center;gap:14px;width:100%;padding:11px 12px;border-radius:8px;color:var(--mut);font-weight:600;text-align:left}
+.nav button:hover{color:var(--fg)}
+.nav button.on{color:var(--fg);background:var(--panel2)}
+.nav svg{width:22px;height:22px;flex-shrink:0}
+.lib{flex:1;padding:14px 8px;overflow:auto;min-height:0}
+.lib h4{margin:0 12px 10px;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.8px}
+.pl{display:flex;gap:12px;align-items:center;padding:8px 10px;border-radius:8px;width:100%;text-align:left}
+.pl:hover{background:var(--panel2)}
+.pl .cv{width:44px;height:44px;border-radius:6px;flex-shrink:0}
+.pl b{display:block;font-size:14px;font-weight:600}
+.pl small{color:var(--mut);font-size:12.5px}
+.side>.box:first-child{flex:1}
+.side-foot{padding:12px 16px;display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--mut)}
+.pill{border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:12px;font-weight:600;color:var(--mut)}
+.pill.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.status{display:flex;align-items:center;gap:6px;margin-left:auto}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--dim)}
+.dot.live{background:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+
+/* ---------- main ---------- */
+.main{grid-row:1;overflow:auto;position:relative;border-radius:var(--r);background:var(--panel)}
+.topbar{position:sticky;top:0;z-index:4;height:60px;margin-bottom:-60px;display:flex;align-items:center;gap:14px;padding:0 20px;transition:background .25s}
+.topbar.solid{background:color-mix(in srgb,var(--tbc,#222) 65%,var(--panel));box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.topbar b{font-size:20px;font-weight:800;opacity:0;transition:opacity .25s;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar.solid b{opacity:1}
+.tb-nav{display:flex;gap:8px}
+.tb-nav button{width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center}
+.tb-nav svg{width:18px;height:18px}
+.hero{padding:84px 32px 28px;position:relative;display:flex;gap:28px;align-items:flex-end;background:linear-gradient(180deg,var(--hc,#2b2457) 0%,color-mix(in srgb,var(--hc,#2b2457) 45%,var(--panel)) 72%,var(--panel) 100%)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 0% 0%,rgba(255,255,255,.08),transparent 60%);pointer-events:none}
+.hcv{width:clamp(140px,17vw,232px);flex-shrink:0;position:relative}
+.hcv .cv{width:100%;aspect-ratio:1;border-radius:8px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.hcv .cv span{font-size:clamp(30px,4.4vw,58px)}
+.htxt{min-width:0;position:relative}
+.hero .kick{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:color-mix(in srgb,var(--fg) 80%,transparent)}
+.hero h1{font-size:clamp(34px,5.4vw,76px);line-height:1;margin:8px 0 16px;letter-spacing:-.04em;font-weight:800}
+.hero p{max-width:720px;color:color-mix(in srgb,var(--fg) 82%,transparent);margin:0}
+.hero .meta{margin-top:16px;font-size:13.5px;color:color-mix(in srgb,var(--fg) 75%,transparent)}
+.hero .meta b{color:var(--fg)}
+.sec{padding:8px 32px 40px}
+.sec h2{font-size:24px;margin:28px 0 14px;letter-spacing:-.4px}
+.sec h2 small{font-size:13px;color:var(--mut);font-weight:500;margin-left:10px;letter-spacing:0}
+.lead{color:var(--mut);max-width:780px;margin:-6px 0 18px}
+.actions{display:flex;align-items:center;gap:16px;padding:0 32px 8px}
+.bigplay{width:56px;height:56px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;transition:transform .15s}
+.bigplay:hover{transform:scale(1.05)}
+.bigplay svg{width:24px;height:24px}
+.ghost{border:1px solid var(--line);border-radius:99px;padding:7px 16px;font-weight:600;font-size:14px;color:var(--mut)}
+.ghost:hover{color:var(--fg);border-color:var(--mut)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.card{background:var(--panel2);border-radius:var(--r);padding:14px;text-align:left;transition:background .15s;display:block;width:100%}
+.card:hover{background:var(--hover)}
+.card{position:relative}
+.cvwrap{position:relative}
+.fab{position:absolute;right:8px;bottom:20px;width:46px;height:46px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;box-shadow:0 8px 18px rgba(0,0,0,.4);opacity:0;transform:translateY(8px);transition:all .2s}
+.fab svg{width:20px;height:20px}
+.card:hover .fab,.card:focus-visible .fab{opacity:1;transform:none}
+.quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-bottom:8px}
+.qt{display:flex;align-items:center;background:color-mix(in srgb,var(--fg) 8%,transparent);border-radius:6px;overflow:hidden;text-align:left;font-weight:700;font-size:14.5px;transition:background .15s;height:64px}
+.qt:hover{background:color-mix(in srgb,var(--fg) 15%,transparent)}
+.qt .cv{width:64px;height:64px;border-radius:0;flex-shrink:0}
+.qt .cv span{font-size:18px}
+.qt>span{padding:0 14px}
+.greet{font-size:30px;font-weight:800;letter-spacing:-.6px;margin:6px 0 18px}
+.card .cv{aspect-ratio:1;border-radius:8px;margin-bottom:12px;position:relative;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.card b{display:block;font-size:15px;margin-bottom:4px}
+.card small{color:var(--mut);font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cv{display:grid;place-items:center;font-weight:900;color:rgba(255,255,255,.92);overflow:hidden}
+.cv{position:relative}
+.cv svg{position:absolute;inset:0;width:100%;height:100%}
+.cv span{position:relative;font-size:clamp(18px,3vw,34px);letter-spacing:-1px;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.pl .cv span{font-size:15px}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:8px 0 4px}
+.stat{background:var(--panel2);border-radius:var(--r);padding:16px}
+.stat b{font-size:28px;display:block;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.stat small{color:var(--mut);font-size:13px}
+
+/* tracklist */
+.tl{width:100%;border-collapse:collapse}
+.tl th{font-size:12.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);font-weight:600;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+.tl td{padding:8px 10px;vertical-align:middle}
+.tl tr.row{cursor:pointer}
+.tl tr.row:hover td{background:var(--panel2)}
+.tl tr.row td:first-child{border-radius:6px 0 0 6px}.tl tr.row td:last-child{border-radius:0 6px 6px 0}
+.tl tr.row.playing .tname{color:var(--acc)}
+.num{color:var(--mut);width:36px;text-align:right;font-variant-numeric:tabular-nums}
+.ti{display:flex;align-items:center;gap:12px;min-width:0}
+.ti .cv{width:42px;height:42px;border-radius:4px;flex-shrink:0}
+.ti .cv span{font-size:14px}
+.tname{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tags{color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.why{font-size:13px;color:var(--mut)}
+.mix{display:flex;height:6px;border-radius:3px;overflow:hidden;width:120px;background:var(--line)}
+.mix i{display:block;height:100%}
+.mix .a{background:var(--cf)}.mix .b{background:var(--cnt)}
+.score{font-variant-numeric:tabular-nums;color:var(--mut);font-size:13px}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px;background:color-mix(in srgb,var(--cnt) 22%,transparent);color:var(--cnt);margin-left:6px;vertical-align:2px}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.chip{background:var(--panel2);border-radius:99px;padding:6px 14px;font-size:13.5px;font-weight:600}
+.chip:hover{background:var(--hover)}
+.chip.on{background:var(--fg);color:var(--bg)}
+
+.users{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin}
+.user{flex:0 0 132px;text-align:center;padding:12px 8px;border-radius:var(--r)}
+.user:hover{background:var(--panel2)}
+.user.on{background:var(--panel2);outline:2px solid var(--acc)}
+.user .av{width:96px;height:96px;border-radius:50%;margin:0 auto 10px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.user .av span{font-size:22px}
+.two>div{min-width:0}
+.two{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+.main{container-type:inline-size}
+@container (max-width:900px){.two,.detail{grid-template-columns:1fr!important}}
+.tl{table-layout:fixed}.tl td:nth-child(2){width:auto}.tl th.num,.tl td.num{width:40px}.tl .c-why{width:150px}.tl .c-sc{width:70px}
+.main{overflow-x:hidden}
+.user b{display:block;font-size:14px}
+.user small{color:var(--mut);font-size:12.5px}
+.uin{display:flex;gap:8px;align-items:center;margin:4px 0 16px;flex-wrap:wrap}
+.uin input{background:var(--panel2);border:1px solid var(--line);color:var(--fg);border-radius:99px;padding:8px 14px;width:120px;font:inherit}
+.uin .go{background:var(--acc);color:var(--acc-ink);border-radius:99px;padding:8px 16px;font-weight:700}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:6px 0 10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.two{display:grid;gap:24px}
+
+/* concept */
+.story{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.st{background:var(--panel2);border-radius:var(--r);padding:20px;position:relative;overflow:hidden}
+.st .n{font-size:13px;font-weight:800;color:var(--acc);letter-spacing:1px}
+.st h3{margin:6px 0 8px;font-size:18px}
+.st p{margin:0;color:var(--mut);font-size:14.5px}
+.st.cf{box-shadow:inset 3px 0 0 var(--cf)}.st.cnt{box-shadow:inset 3px 0 0 var(--cnt)}.st.ac{box-shadow:inset 3px 0 0 var(--acc)}
+.quote{font-size:clamp(20px,2.6vw,28px);font-weight:800;letter-spacing:-.5px;line-height:1.25;max-width:860px;margin:20px 0}
+.quote em{font-style:normal;color:var(--acc)}
+.week{display:flex;gap:10px;flex-wrap:wrap}
+.wk{background:var(--panel2);border-radius:8px;padding:10px 14px;font-size:13.5px}
+.wk b{color:var(--acc);margin-right:6px}
+
+/* model diagram */
+.diagram{background:var(--panel2);border-radius:var(--r);padding:16px;overflow-x:auto}
+.diagram svg{width:100%;min-width:760px;height:auto;display:block}
+.node rect{fill:var(--panel);stroke:var(--line);stroke-width:1.5;transition:all .2s}
+.node{cursor:pointer}
+.node:hover rect,.node.sel rect{stroke:var(--fg)}
+.node.cf rect{stroke:var(--cf)}.node.cnt rect{stroke:var(--cnt)}.node.ac rect{stroke:var(--acc)}
+.node.sel rect{stroke-width:3}
+.node text{fill:var(--fg);font-size:14px;font-weight:700;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+.node text.s{fill:var(--mut);font-size:11.5px;font-weight:500}
+.edge{fill:none;stroke-width:2;transition:opacity .3s,stroke-dasharray .3s}
+.edge.cf{stroke:var(--cf)}.edge.cnt{stroke:var(--cnt)}.edge.mx{stroke:var(--dim)}.edge.ssl{stroke:var(--acc);stroke-dasharray:5 5}
+.flow{stroke-dasharray:6 10;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-32}}
+.cold .edge.cf{opacity:.15}
+.cold .node.cfn{opacity:.35}
+.detail{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-top:16px}
+.dpanel{background:var(--panel2);border-radius:var(--r);padding:18px 20px}
+.dpanel h3{margin:0 0 6px;font-size:18px}
+.dpanel p{margin:0 0 10px;color:var(--mut);font-size:14.5px}
+.formula{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:17px;background:var(--panel);border-radius:8px;padding:10px 14px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.toggle{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;cursor:pointer;user-select:none}
+.sw{width:40px;height:22px;border-radius:99px;background:var(--line);position:relative;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--fg);transition:left .2s}
+.toggle.on .sw{background:var(--acc)}.toggle.on .sw::after{left:21px;background:var(--acc-ink)}
+.gate{margin-top:8px}
+.gate .mix{width:100%;height:14px;border-radius:7px}
+.gate .mix i{transition:width .5s}
+.gate .lbl{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:6px;font-variant-numeric:tabular-nums}
+
+/* charts */
+.chart{background:var(--panel2);border-radius:var(--r);padding:18px 20px}
+.bars{display:grid;gap:8px}
+.br{display:grid;grid-template-columns:150px 1fr 64px;align-items:center;gap:12px;font-size:14px}
+.br .lab{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br .trk{height:22px;background:var(--panel);border-radius:4px;overflow:hidden}
+.br .trk i{display:block;height:100%;border-radius:4px;background:var(--dim);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.br.me .trk i{background:var(--acc)}
+.br.me .lab{color:var(--acc)}
+.br .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--mut)}
+.callout{display:flex;gap:16px;align-items:center;background:color-mix(in srgb,var(--acc) 12%,var(--panel2));border-radius:var(--r);padding:16px 20px;margin:16px 0}
+.callout b.big{font-size:40px;color:var(--acc);letter-spacing:-1px;line-height:1}
+.callout p{margin:0;color:var(--mut);font-size:14.5px}
+.callout p strong{color:var(--fg)}
+table.abl{width:100%;border-collapse:collapse;font-size:14px}
+table.abl th,table.abl td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+table.abl th:first-child,table.abl td:first-child{text-align:left}
+table.abl th{color:var(--mut);font-size:12.5px;text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+table.abl tr.me td{color:var(--acc);font-weight:700}
+.note{font-size:13px;color:var(--dim);margin-top:10px}
+
+/* ---------- player ---------- */
+.player{grid-column:1/4;grid-row:2;display:grid;grid-template-columns:1fr 1.3fr 1fr;align-items:center;gap:16px;padding:0 16px;background:var(--bg)}
+.np{display:flex;align-items:center;gap:12px;min-width:0}
+.np .cv{width:56px;height:56px;border-radius:6px;flex-shrink:0}
+.np .cv span{font-size:18px}
+.np b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14.5px}
+.np small{color:var(--mut);font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctr{display:flex;flex-direction:column;align-items:center;gap:6px}
+.btns{display:flex;align-items:center;gap:20px}
+.btns button{color:var(--mut)}.btns button:hover{color:var(--fg)}
+.btns svg{width:20px;height:20px;display:block}
+.pp{width:36px;height:36px;border-radius:50%;background:var(--fg)!important;color:var(--bg)!important;display:grid;place-items:center}
+.pp svg{width:16px;height:16px}
+.prog{display:flex;align-items:center;gap:10px;width:100%;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.prog .mix{flex:1;width:auto;height:5px}
+.right{display:flex;justify-content:flex-end;align-items:center;gap:10px;font-size:12.5px;color:var(--mut)}
+.prog .bar{flex:1;height:4px;border-radius:2px;background:var(--line);overflow:hidden;position:relative}
+.prog .bar i{position:absolute;top:0;bottom:0;left:0;width:0;background:var(--fg);border-radius:2px}
+.ctr:hover .prog .bar i{background:var(--acc)}
+.mini{display:flex;align-items:center;gap:8px}
+.mini .mix{width:90px}
+.npbtn{color:var(--mut);width:32px;height:32px;display:grid;place-items:center;border-radius:6px}
+.npbtn:hover,.npbtn.on{color:var(--acc)}
+.npbtn svg{width:18px;height:18px}
+.tl tr.row.playing .num{color:var(--acc)}
+.eq{display:flex;gap:2px;align-items:flex-end;height:16px}
+.eq i{width:3px;background:var(--acc);height:4px;border-radius:1px}
+.playing-now .eq i,.tl tr.playing .eq i{animation:eq .9s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.3s!important}.eq i:nth-child(3){animation-delay:-.6s!important}.eq i:nth-child(4){animation-delay:-.15s!important}
+@keyframes eq{0%,100%{height:3px}50%{height:16px}}
+.view{display:none}.view.on{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.empty{color:var(--mut);padding:20px 0}
+[data-t]:empty{display:none}
+.hero p:empty{display:none}
+.err{color:var(--bad);font-size:14px}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  body{overflow:auto}
+  .app{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;height:auto;min-height:100vh;padding:0;gap:0}
+  .side{grid-row:1;flex-direction:row;gap:0;position:sticky;top:0;z-index:5;background:var(--side)}
+  .side .box{border-radius:0;background:transparent}
+  .brand{padding:12px 12px 12px 16px;font-size:16px}
+  .brand .t{display:none}
+  .nav{display:flex;overflow-x:auto;padding:6px;flex:1;min-width:0}
+  .side>.box:first-child{display:flex;min-width:0;flex:1}
+  .main,.side{min-width:0}
+  .story{grid-template-columns:1fr}
+  .nav button{padding:8px 10px;gap:6px;font-size:13px;white-space:nowrap}
+  .nav svg{width:18px;height:18px}
+  .lib,.side-foot{display:none}
+  .main{grid-row:2;border-radius:0;overflow:visible}
+  .topbar{display:none}
+  .app>.side{margin-right:0}
+  .player{grid-column:1}
+  .hero{padding:28px 16px 20px;flex-direction:column;align-items:flex-start;gap:18px}
+  .hcv{width:150px}
+  .sec{padding:4px 16px 32px}
+  .actions{padding:0 16px 8px}
+  .player{grid-column:1;grid-row:3;position:sticky;bottom:0;grid-template-columns:1fr auto;padding:8px 12px;height:auto;border-top:1px solid var(--line)}
+  .player .right,.prog{display:none}
+  .two,.detail{grid-template-columns:1fr}
+  .br{grid-template-columns:96px 1fr 52px;font-size:13px}
+  .tl .hide-m{display:none}
+  .tname,.tags{max-width:160px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+}
+/* ---------- galaxy / minimal home ---------- */
+.ghero{position:relative;height:clamp(480px,76vh,720px);overflow:hidden;color:#f4f3f1;background:radial-gradient(90% 80% at 72% 35%,#18203a 0%,#090b14 55%,#040406 100%)}
+.ghero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(to bottom,transparent,var(--panel));pointer-events:none}
+.gal{position:absolute;inset:0;cursor:crosshair}
+.ghero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(60% 70% at 18% 78%,rgba(4,4,8,.78),transparent 70%)}
+.gal canvas{display:block}
+.gover{position:absolute;left:44px;bottom:64px;max-width:560px;pointer-events:none;z-index:2}
+.gover button{pointer-events:auto}
+.gover .kick{font-size:12.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.gover h1{font-size:clamp(56px,9vw,124px);letter-spacing:-.055em;line-height:.88;margin:12px 0 18px;font-weight:800;background:linear-gradient(100deg,#fff 20%,#c4bcff 55%,#ffd08f 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gover p{font-size:clamp(16px,1.5vw,19px);color:rgba(255,255,255,.72);margin:0 0 26px;line-height:1.5}
+.gcta{display:flex;gap:12px;flex-wrap:wrap}
+.cta{background:var(--acc);color:var(--acc-ink);font-weight:800;padding:14px 28px;border-radius:99px;font-size:15px;transition:transform .15s,box-shadow .2s;box-shadow:0 10px 30px color-mix(in srgb,var(--acc) 35%,transparent)}
+.cta:hover{transform:scale(1.04)}
+.gover .ghost{color:rgba(255,255,255,.85);border-color:rgba(255,255,255,.25);padding:13px 22px;font-size:15px}
+.gover .ghost:hover{border-color:#fff;color:#fff}
+.gcap{position:absolute;right:28px;bottom:70px;font-size:13px;color:rgba(255,255,255,.6);text-align:right;transition:opacity .5s;z-index:2;max-width:320px}
+.gcap b{color:#fff;display:block;font-size:15px}
+.gtip{position:absolute;z-index:3;pointer-events:none;background:rgba(8,8,12,.92);border:1px solid rgba(255,255,255,.14);color:#fff;padding:7px 11px;border-radius:9px;font-size:13px;font-weight:700;opacity:0;transition:opacity .15s;transform:translate(-50%,calc(-100% - 12px));white-space:nowrap}
+.gtip small{display:block;color:rgba(255,255,255,.55);font-weight:500;font-size:11.5px}
+.galbox{position:relative;height:400px;border-radius:16px;overflow:hidden;margin:8px 0 28px;color:#fff;background:radial-gradient(90% 90% at 60% 40%,#161c33 0%,#08090f 60%,#040406 100%)}
+.galbox .gcap{bottom:18px;right:20px}
+.galhint{position:absolute;left:20px;bottom:18px;font-size:12.5px;color:rgba(255,255,255,.5);z-index:2}
+.statline{display:flex;flex-wrap:wrap;gap:10px 34px;padding:8px 0 4px;color:var(--mut);font-size:14px}
+.statline b{color:var(--fg);font-size:24px;font-weight:800;margin-right:7px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.step{background:var(--panel2);border-radius:16px;padding:22px;position:relative;text-align:left;transition:transform .25s,background .2s;display:block;width:100%}
+.step:hover{transform:translateY(-4px);background:var(--hover)}
+.step .ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;margin-bottom:16px;background:color-mix(in srgb,var(--sc) 16%,transparent);color:var(--sc)}
+.step .ic svg{width:22px;height:22px}
+.step h3{margin:0 0 6px;font-size:17px;letter-spacing:-.2px}
+.step p{margin:0 0 14px;color:var(--mut);font-size:14px;line-height:1.55}
+.step .tech{display:flex;flex-wrap:wrap;gap:6px}
+.step .tech span{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--panel);color:var(--mut)}
+.step .no{position:absolute;right:20px;top:20px;font-size:13px;font-weight:800;color:var(--dim)}
+.rv{transform:translateY(18px);transition:transform .7s cubic-bezier(.2,.8,.2,1),background .2s}
+.rv.in{transform:none}
+.step.rv.in:hover{transform:translateY(-4px)}
+.sec h2{margin-top:40px}
+.user .gname{display:block;font-size:13.5px;font-weight:800;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:900px){
+  .ghero{height:78vh;min-height:520px}
+  .gover{left:16px;right:16px;bottom:44px}
+  .gcap{display:none}
+  .galbox{height:320px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ================= SIDEBAR ================= -->
+<aside class="side">
+  <div class="box">
+    <div class="brand"><div class="logo"></div><span class="t">HyCoMus</span></div>
+    <nav class="nav" id="nav">
+      <button data-v="home" class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 10v11h6v-6h6v6h6V10z"/></svg><span data-t="nav.home"></span></button>
+      <button data-v="idea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><span data-t="nav.idea"></span></button>
+      <button data-v="model"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 7l3 4M7 17l3-4M14 12h3"/></svg><span data-t="nav.model"></span></button>
+      <button data-v="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span data-t="nav.listen"></span></button>
+      <button data-v="results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-t="nav.results"></span></button>
+    </nav>
+  </div>
+  <div class="box side-foot">
+    <button class="pill" data-lang="kk">ҚАЗ</button>
+    <button class="pill" data-lang="ru">РУС</button>
+    <button class="pill" id="themeBtn" title="theme">◐</button>
+    <span class="status"><span class="dot" id="dot"></span><span id="modeLbl"></span></span>
+  </div>
+</aside>
+
+<!-- ================= MAIN ================= -->
+<main class="main" id="main">
+<div class="topbar" id="topbar"><div class="tb-nav"><button onclick="history.back()" aria-label="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg></button><button onclick="history.forward()" aria-label="forward"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg></button></div><b id="tbTitle"></b></div>
+
+<!-- HOME -->
+<section class="view on" id="v-home">
+  <div class="ghero">
+    <div class="gal" id="galHome"></div>
+    <div class="gover">
+      <div class="kick" data-t="home.kick"></div>
+      <h1>HyCoMus</h1>
+      <p data-t="home.tag"></p>
+      <div class="gcta"><button class="cta" data-go="listen" data-t="home.cta"></button><button class="ghost" data-scroll="aiSteps" data-t="home.how"></button></div>
+    </div>
+    <div class="gcap" id="galCap"></div>
+  </div>
+  <div class="sec">
+    <div class="statline" id="homeStats"></div>
+    <h2 data-t="ai.title"></h2>
+    <p class="lead" data-t="ai.lead"></p>
+    <div class="steps" id="aiSteps"></div>
+    <h2 data-t="home.forYou"></h2>
+    <div class="grid" id="homeRecs"></div>
+  </div>
+</section>
+
+<!-- IDEA -->
+<section class="view" id="v-idea">
+  <div class="hero" style="--hc:#5a2f3b"><div class="hcv" data-cover="Concept"></div><div class="htxt">
+    <div class="kick" data-t="idea.kick"></div>
+    <h1 data-t="idea.title"></h1>
+    <p data-t="idea.lead"></p>
+  </div></div>
+  <div class="sec">
+    <p class="quote" data-t="idea.quote"></p>
+    <h2 data-t="idea.probT"></h2>
+    <div class="story">
+      <div class="st rv"><div class="n">01</div><h3 data-t="idea.p1t"></h3><p data-t="idea.p1"></p></div>
+      <div class="st rv"><div class="n">02</div><h3 data-t="idea.p2t"></h3><p data-t="idea.p2"></p></div>
+      <div class="st rv"><div class="n">03</div><h3 data-t="idea.p3t"></h3><p data-t="idea.p3"></p></div>
+    </div>
+    <h2 data-t="idea.solT"></h2>
+    <div class="story">
+      <div class="st cf rv"><div class="n" style="color:var(--cf)">CF</div><h3 data-t="idea.s1t"></h3><p data-t="idea.s1"></p></div>
+      <div class="st cnt rv"><div class="n" style="color:var(--cnt)">CONTENT</div><h3 data-t="idea.s2t"></h3><p data-t="idea.s2"></p></div>
+      <div class="st ac rv"><div class="n">α</div><h3 data-t="idea.s3t"></h3><p data-t="idea.s3"></p></div>
+    </div>
+    <h2 data-t="idea.goalT"></h2>
+    <div class="story">
+      <div class="st"><div class="n" data-t="idea.goalN"></div><h3 data-t="idea.goalH"></h3><p data-t="idea.goal"></p></div>
+      <div class="st"><div class="n" data-t="idea.hypN"></div><h3 data-t="idea.hypH"></h3><p data-t="idea.hyp"></p></div>
+      <div class="st"><div class="n" data-t="idea.novN"></div><h3 data-t="idea.novH"></h3><p data-t="idea.nov"></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MODEL -->
+<section class="view" id="v-model">
+  <div class="hero" style="--hc:#2e2a5e"><div class="hcv" data-cover="Model Arch"></div><div class="htxt">
+    <div class="kick" data-t="model.kick"></div>
+    <h1 data-t="model.title"></h1>
+    <p data-t="model.lead"></p>
+  </div></div>
+  <div class="sec">
+    <div class="actions" style="padding:0 0 14px">
+      <div class="toggle" id="coldT" role="switch" aria-checked="false" tabindex="0"><span class="sw"></span><span data-t="model.cold"></span></div>
+      <div class="legend" style="margin:0 0 0 auto"><span><i style="background:var(--cf)"></i>CF</span><span><i style="background:var(--cnt)"></i>Content</span><span><i style="background:var(--acc)"></i>SSL / fusion</span></div>
+    </div>
+    <div class="diagram" id="diag"></div>
+    <div class="detail">
+      <div class="dpanel" id="nodeInfo"></div>
+      <div class="dpanel">
+        <h3 data-t="model.gateT"></h3>
+        <p data-t="model.gateP"></p>
+        <div class="gate"><div class="mix"><i class="a" id="gA"></i><i class="b" id="gB"></i></div>
+        <div class="lbl"><span id="gAl"></span><span id="gBl"></span></div></div>
+        <p class="note" data-t="model.gateNote"></p>
+      </div>
+    </div>
+    <h2 data-t="model.trainT"></h2>
+    <div class="story">
+      <div class="st ac rv"><div class="n">1 · SSL</div><h3 data-t="model.t1t"></h3><p data-t="model.t1"></p><div class="formula">ℒ<sub>NCE</sub> = −log exp(sim(z,z⁺)/τ) / Σ exp(sim(z,z<sub>k</sub>)/τ)</div></div>
+      <div class="st rv"><div class="n">2 · BPR</div><h3 data-t="model.t2t"></h3><p data-t="model.t2"></p><div class="formula">ℒ<sub>BPR</sub> = −Σ log σ(ŷ<sub>ui</sub> − ŷ<sub>uj</sub>)</div></div>
+      <div class="st rv"><div class="n">3 · EVAL</div><h3 data-t="model.t3t"></h3><p data-t="model.t3"></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LISTEN -->
+<section class="view" id="v-listen">
+  <div class="hero" style="--hc:#1d4a3a"><div class="hcv" data-cover="For You Mix"></div><div class="htxt">
+    <div class="kick" data-t="listen.kick"></div>
+    <h1 data-t="listen.title"></h1>
+    <p data-t="listen.lead"></p>
+  </div></div>
+  <div class="sec">
+    <div class="chips" id="listenTabs">
+      <button class="chip on" data-tab="rec" data-t="listen.tabRec"></button>
+      <button class="chip" data-tab="cold" data-t="listen.tabCold"></button>
+    </div>
+    <div id="tab-rec">
+      <div class="users" id="users"></div>
+      <div class="galbox" id="galListen"><div class="galhint" data-t="gal.hint"></div><div class="gcap" id="galListenCap"></div></div>
+      <div class="uin" id="liveIn" hidden><span class="why" data-t="listen.anyUser"></span><input id="uid" type="number" min="0" value="0"><button class="go" id="uidGo" data-t="listen.show"></button></div>
+      <div class="two">
+        <div><h2 data-t="listen.recs"></h2>
+          <div class="legend"><span><i style="background:var(--cf)"></i><span data-t="lg.cf"></span></span><span><i style="background:var(--cnt)"></i><span data-t="lg.cnt"></span></span></div>
+          <div id="recs"></div><div class="err" id="recErr"></div></div>
+        <div><h2 data-t="listen.hist"></h2><div id="hist"></div></div>
+      </div>
+    </div>
+    <div id="tab-cold" hidden>
+      <p class="lead" data-t="listen.coldLead"></p>
+      <div class="grid" id="coldGrid"></div>
+      <div class="galbox" id="galCold" style="margin-top:24px"><div class="galhint" data-t="gal.hintCold"></div><div class="gcap" id="galColdCap"></div></div>
+      <h2 id="coldTitle"></h2>
+      <div id="coldList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="view" id="v-results">
+  <div class="hero" style="--hc:#4a3a16"><div class="hcv" data-cover="Top Charts"></div><div class="htxt">
+    <div class="kick" data-t="res.kick"></div>
+    <h1 data-t="res.title"></h1>
+    <p data-t="res.lead"></p>
+  </div></div>
+  <div class="sec">
+    <div class="callout" id="callout"></div>
+    <div class="chips" id="metricChips"></div>
+    <div class="chart"><div class="bars" id="bars"></div><p class="note" id="metricNote"></p></div>
+    <h2 data-t="res.ablT"></h2>
+    <p class="lead" data-t="res.ablLead"></p>
+    <div class="chart" style="overflow-x:auto"><table class="abl" id="abl"></table></div>
+    <h2 data-t="res.protT"></h2>
+    <div class="story">
+      <div class="st rv"><div class="n">LOO</div><h3 data-t="res.p1t"></h3><p data-t="res.p1"></p></div>
+      <div class="st rv"><div class="n">FULL</div><h3 data-t="res.p2t"></h3><p data-t="res.p2"></p></div>
+      <div class="st rv"><div class="n">COLD 10%</div><h3 data-t="res.p3t"></h3><p data-t="res.p3"></p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<aside class="npp" id="npp"><div class="npp-h"><span id="nppSrc"></span><button id="nppClose" aria-label="close">✕</button></div><div class="npp-body" id="nppBody"></div></aside>
+
+<!-- ================= PLAYER ================= -->
+<footer class="player" id="player">
+  <div class="np"><div class="cv" id="npCv"></div><div style="min-width:0"><b id="npName"></b><small id="npTags"></small></div></div>
+  <div class="ctr">
+    <div class="btns">
+      <button id="prevB" aria-label="prev"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button class="pp" id="ppB" aria-label="play"><svg viewBox="0 0 24 24" fill="currentColor" id="ppI"><path d="M7 4v16l13-8z"/></svg></button>
+      <button id="nextB" aria-label="next"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+    </div>
+    <div class="prog"><span id="tCur">0:00</span><div class="bar"><i id="tBar"></i></div><span id="tDur">0:30</span></div>
+  </div>
+  <div class="right"><div class="mini" title="α_CF / α_content"><span id="npA"></span><div class="mix"><i class="a" id="npMa"></i><i class="b" id="npMb"></i></div><span id="npB"></span></div><span class="eq"><i></i><i></i><i></i><i></i></span><button class="npbtn" id="npToggle" aria-label="now playing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg></button></div>
+</footer>
+</div>
+
+<script src="demo.js"></script>
+<script>
+/* ===================================================================
+   i18n
+   =================================================================== */
+const T = {
+kk:{
+ "nav.home":"Басты","nav.idea":"Идея","nav.model":"Модель","nav.listen":"Тыңдау","nav.results":"Нәтижелер",
+ "lib.title":"Жоба кітапханасы","mode.live":"API қосулы","mode.demo":"Демо режим",
+ "home.kick":"Курстық жұмыс · Терең оқыту",
+ "home.lead":"Гибридті сүзгілеу және контентті талдау әдістері негізінде музыкалық ұсыныстар жүйесі. Тыңдаушылардың мінез-құлқы мен орындаушының мазмұндық белгілері бір нейрондық желіде біріктіріліп, олардың үлесін attention-қақпа шешеді.",
+ "home.meta":"<b>Last.fm-2k</b> (HetRec 2011) · 6 базалық модель · 7 абляция · leave-one-out, толық каталог бойынша бағалау",
+ "home.tag":"Талғамыңызды да, музыканың өзін де түсінетін ұсыныстар.","home.cta":"Ұсыныстарды көру","home.how":"Қалай жұмыс істейді",
+ "ai.title":"Қалай жұмыс істейді","ai.lead":"",
+ "ai.s1t":"Деректер","ai.s1":"Кім нені тыңдады + тегтер",
+ "ai.s2t":"Классикалық ML","ai.s2":"5 базалық модель — салыстыру үшін",
+ "ai.s3t":"Терең оқыту","ai.s3":"Екі тармақты желі + attention",
+ "ai.s4t":"Сервис","ai.s4":"FastAPI бір сәтте жауап береді",
+ "gal.cap":"<b>Музыкалық галактика</b>Әр жұлдыз — орындаушы","gal.hint":"Жұлдызды басыңыз","gal.hintCold":"Жаңа орындаушы және көршілері",
+ "gal.user":"<b>{n}</b>{r} ұсыныс","gal.cold":"<b>{n}</b>{r} ұқсас орындаушы","gal.region":"аймақ",
+ "home.btnIdea":"Идея","home.btnModel":"Архитектура","home.dataT":"Деректер жиыны",
+ "greet.m":"Қайырлы таң","greet.d":"Қайырлы күн","greet.e":"Қайырлы кеш",
+ "npp.title":"Қазір ойнап тұр","npp.why":"Неге ұсынылды","npp.cfTxt":"Ұқсас тыңдаушылар шешті.","npp.cntTxt":"Орындаушының тегтері шешті.","npp.simTxt":"Тегтері бойынша жақын.","npp.score":"Модель ұпайы","npp.plays":"Оқытудағы тыңдаушылар","npp.status":"Мәртебе","npp.new":"жаңа (cold set)","npp.known":"каталогта бар","npp.sim":"Косинустық ұқсастық",
+ "home.shelf":"Жоба плейлистері","home.forYou":"Сізге арналған",
+ "st.users":"тыңдаушы","st.items":"орындаушы","st.inter":"оқыту әрекеттесуі","st.feat":"контенттік белгі","st.cold":"суық бастау объектісі",
+ "shelf.idea":"Мәселе → шешім: неге гибрид керек","shelf.model":"Қос тармақ, attention, SSL","shelf.listen":"Нақты модельдің ұсыныстары","shelf.results":"6 модель, 5 метрика, абляция",
+ "idea.kick":"Концепция","idea.title":"Екі сигнал — бір ұсыныс",
+ "idea.lead":"",
+ "idea.quote":"Тарих бар — <em>тыңдаушыларға</em> сен.<br>Тарих жоқ — <em>музыкаға</em> қара.",
+ "idea.probT":"Мәселе",
+ "idea.p1t":"Суық бастау","idea.p1":"Жаңа орындаушыны әлі ешкім тыңдамаған.",
+ "idea.p2t":"Танымалдық ығысуы","idea.p2":"Хиттер қайталанады, қалғаны көрінбейді.",
+ "idea.p3t":"Сирек деректер","idea.p3":"Деректердің басым бөлігі бос.",
+ "idea.solT":"Шешім",
+ "idea.s1t":"Бірлескен тармақ","idea.s1":"Ұқсас тыңдаушылардың талғамы.",
+ "idea.s2t":"Контенттік тармақ","idea.s2":"Тегтерден алынған вектор.",
+ "idea.s3t":"Attention-қақпа","idea.s3":"Қайсысына сенуді шешеді.",
+ "idea.goalT":"Зерттеу векторы",
+ "idea.goalN":"МАҚСАТ","idea.goalH":"Гибридті модель әзірлеу","idea.goal":"Суық бастауға төзімді гибрид.",
+ "idea.hypN":"ГИПОТЕЗА","idea.hypH":"Контент суық бастауды жабады","idea.hyp":"Жаңа орындаушыларда дәлдік бірнеше есе өседі.",
+ "idea.novN":"ЖАҢАЛЫҚ","idea.novH":"Қақпа + SSL","idea.nov":"Attention-біріктіру + SSL.",
+ "idea.weeksT":"Силабус тақырыптарымен байланыс",
+ "model.kick":"Архитектура","model.title":"Модель қалай тыңдайды",
+ "model.lead":"",
+ "model.cold":"Суық объект (тарихы жоқ)",
+ "model.gateT":"Қақпа (α) жұмыста","model.gateP":"",
+ "model.gateNote":"Жаңа орындаушыда CF векторы бос — ақпарат тек тегтерден келеді.",
+ "gate.warm":"жылы объектілер (тарихы бар)","gate.cold":"суық объект",
+ "model.trainT":"Оқыту кезеңдері",
+ "model.t1t":"Контрастивті алдын ала оқыту","model.t1":"Энкодер тегтерді өздігінен үйренеді.",
+ "model.t2t":"Жұптық рейтингтеу","model.t2":"Тыңдалғаны тыңдалмағанынан жоғары.",
+ "model.t3t":"Адал бағалау","model.t3":"Бүкіл каталог бойынша тексеру.",
+ "listen.kick":"Тірі демо","listen.title":"Сізге арналған микс",
+ "listen.lead":"",
+ "listen.tabRec":"Сізге","listen.tabCold":"Жаңа орындаушылар",
+ "listen.anyUser":"Кез келген user_id:","listen.show":"Көрсету",
+ "listen.hist":"Тыңдаған","listen.recs":"Модель ұсынады",
+ "listen.coldLead":"",
+ "listen.similarTo":"Ұқсас орындаушылар:",
+ "listen.user":"Тыңдаушы","listen.nHist":"тыңдау тарихы",
+ "lg.cf":"тыңдаушылар","lg.cnt":"тегтер",
+ "why.cf":"ұқсас тыңдаушылардың таңдауы","why.cnt":"мазмұндық ұқсастық","why.sim":"контенттік ұқсастық",
+ "th.title":"Орындаушы","th.why":"Неге","th.score":"Ұпай",
+ "res.kick":"Эксперименттер","res.title":"Чарт: модельдер жарысы",
+ "res.lead":"",
+ "res.callout":"<strong>Жаңа орындаушыларда</strong> HyCoMus — {h}, ең жақсы CF моделі — {b}.",
+ "res.ablT":"Абляция","res.ablLead":"",
+ "res.protT":"Бағалау хаттамасы",
+ "res.p1t":"Leave-one-out","res.p1":"Соңғы тыңдау — тест.",
+ "res.p2t":"Толық рейтинг","res.p2":"Бүкіл каталог бойынша.",
+ "res.p3t":"Cold set","res.p3":"10 % орындаушы оқытуда жоқ.",
+ "m.NDCG@10":"NDCG@10 — жылы","m.HR@10":"HR@10 — жылы","m.Coverage@10":"Coverage@10","m.cold_NDCG@10":"NDCG@10 — суық","m.cold_HR@10":"HR@10 — суық",
+ "mn.NDCG@10":"Дұрыс жауап тізімде қаншалықты жоғары.","mn.HR@10":"Дұрыс жауап үздік 10-ға кірді ме.","mn.Coverage@10":"Каталогтың қанша бөлігі ұсынылды.","mn.cold_NDCG@10":"Тек жаңа орындаушылар бойынша.","mn.cold_HR@10":"Жаңа орындаушылар: үздік 10-ға кіру.",
+ "abl.variant":"Нұсқа","abl.what":"Не өзгерді",
+ "abl.HyCoMus":"толық модель","abl.HyCoMus-CFonly":"контент тармағы жоқ","abl.HyCoMus-ContentOnly":"CF тармағы жоқ","abl.HyCoMus-Concat":"attention орнына конкатенация","abl.HyCoMus-noSSL":"SSL алдын ала оқытусыз","abl.HyCoMus-BCE":"BPR орнына BCE","abl.HyCoMus-d32":"d = 32","abl.HyCoMus-d128":"d = 128",
+ "np.idle":"Тректі таңдаңыз","np.hint":"кез келген жолды басыңыз",
+ "err":"Қате: "
+},
+ru:{
+ "nav.home":"Главная","nav.idea":"Идея","nav.model":"Модель","nav.listen":"Слушать","nav.results":"Результаты",
+ "lib.title":"Библиотека проекта","mode.live":"API подключён","mode.demo":"Демо-режим",
+ "home.kick":"Курсовая работа · Глубокое обучение",
+ "home.lead":"Система музыкальных рекомендаций на основе гибридной фильтрации и анализа контента. Поведение слушателей и содержательные признаки исполнителя объединены в одной нейросети, а их вклад определяет attention-гейт.",
+ "home.meta":"<b>Last.fm-2k</b> (HetRec 2011) · 6 базовых моделей · 7 абляций · leave-one-out, оценка по полному каталогу",
+ "home.tag":"Рекомендации, которые понимают и ваш вкус, и саму музыку.","home.cta":"Смотреть рекомендации","home.how":"Как это работает",
+ "ai.title":"Как это работает","ai.lead":"",
+ "ai.s1t":"Данные","ai.s1":"Кто что слушал + теги",
+ "ai.s2t":"Классический ML","ai.s2":"5 базовых моделей для сравнения",
+ "ai.s3t":"Глубокое обучение","ai.s3":"Двухветвевая сеть + attention",
+ "ai.s4t":"Сервис","ai.s4":"FastAPI отвечает мгновенно",
+ "gal.cap":"<b>Музыкальная галактика</b>Каждая звезда — исполнитель","gal.hint":"Нажмите на звезду","gal.hintCold":"Новый исполнитель и его соседи",
+ "gal.user":"<b>{n}</b>{r} рекомендаций","gal.cold":"<b>{n}</b>{r} похожих","gal.region":"область",
+ "home.btnIdea":"Идея","home.btnModel":"Архитектура","home.dataT":"Набор данных",
+ "greet.m":"Доброе утро","greet.d":"Добрый день","greet.e":"Добрый вечер",
+ "npp.title":"Сейчас играет","npp.why":"Почему рекомендовано","npp.cfTxt":"Решили похожие слушатели.","npp.cntTxt":"Решили теги исполнителя.","npp.simTxt":"Близок по тегам.","npp.score":"Скор модели","npp.plays":"Слушателей в обучении","npp.status":"Статус","npp.new":"новый (cold set)","npp.known":"есть в каталоге","npp.sim":"Косинусное сходство",
+ "home.shelf":"Плейлисты проекта","home.forYou":"Для вас",
+ "st.users":"слушателей","st.items":"исполнителей","st.inter":"взаимодействий в обучении","st.feat":"контентных признаков","st.cold":"объектов холодного старта",
+ "shelf.idea":"Проблема → решение: зачем гибрид","shelf.model":"Две ветви, attention, SSL","shelf.listen":"Рекомендации реальной модели","shelf.results":"6 моделей, 5 метрик, абляция",
+ "idea.kick":"Концепция","idea.title":"Два сигнала — одна рекомендация",
+ "idea.lead":"",
+ "idea.quote":"Есть история — доверяй <em>слушателям</em>.<br>Нет истории — смотри на <em>музыку</em>.",
+ "idea.probT":"Проблема",
+ "idea.p1t":"Холодный старт","idea.p1":"Нового исполнителя ещё никто не слушал.",
+ "idea.p2t":"Смещение популярности","idea.p2":"Хиты повторяются, остальное не видно.",
+ "idea.p3t":"Разреженность","idea.p3":"Большая часть данных пустая.",
+ "idea.solT":"Решение",
+ "idea.s1t":"Коллаборативная ветвь","idea.s1":"Вкус похожих слушателей.",
+ "idea.s2t":"Контентная ветвь","idea.s2":"Вектор из тегов.",
+ "idea.s3t":"Attention-гейт","idea.s3":"Решает, чему доверять.",
+ "idea.goalT":"Вектор исследования",
+ "idea.goalN":"ЦЕЛЬ","idea.goalH":"Разработать гибридную модель","idea.goal":"Гибрид, устойчивый к холодному старту.",
+ "idea.hypN":"ГИПОТЕЗА","idea.hypH":"Контент закрывает холодный старт","idea.hyp":"Для новых исполнителей точность растёт в разы.",
+ "idea.novN":"НОВИЗНА","idea.novH":"Гейт + SSL","idea.nov":"Attention-слияние + SSL.",
+ "idea.weeksT":"Связь с темами силлабуса",
+ "model.kick":"Архитектура","model.title":"Как модель слушает",
+ "model.lead":"",
+ "model.cold":"Холодный объект (без истории)",
+ "model.gateT":"Гейт (α) в работе","model.gateP":"",
+ "model.gateNote":"У нового исполнителя CF-вектор пустой — информация идёт только из тегов.",
+ "gate.warm":"тёплые объекты (есть история)","gate.cold":"холодный объект",
+ "model.trainT":"Этапы обучения",
+ "model.t1t":"Контрастивное предобучение","model.t1":"Энкодер сам учится на тегах.",
+ "model.t2t":"Попарное ранжирование","model.t2":"Прослушанное выше непрослушанного.",
+ "model.t3t":"Честная оценка","model.t3":"Проверка по всему каталогу.",
+ "listen.kick":"Живое демо","listen.title":"Микс для вас",
+ "listen.lead":"",
+ "listen.tabRec":"Для вас","listen.tabCold":"Новые исполнители",
+ "listen.anyUser":"Любой user_id:","listen.show":"Показать",
+ "listen.hist":"Слушал","listen.recs":"Модель рекомендует",
+ "listen.coldLead":"",
+ "listen.similarTo":"Похожие исполнители:",
+ "listen.user":"Слушатель","listen.nHist":"в истории",
+ "lg.cf":"слушатели","lg.cnt":"теги",
+ "why.cf":"выбор похожих слушателей","why.cnt":"содержательное сходство","why.sim":"контентное сходство",
+ "th.title":"Исполнитель","th.why":"Почему","th.score":"Скор",
+ "res.kick":"Эксперименты","res.title":"Чарт: гонка моделей",
+ "res.lead":"",
+ "res.callout":"<strong>Для новых исполнителей</strong> HyCoMus — {h}, лучшая CF-модель — {b}.",
+ "res.ablT":"Абляция","res.ablLead":"",
+ "res.protT":"Протокол оценки",
+ "res.p1t":"Leave-one-out","res.p1":"Последнее прослушивание — тест.",
+ "res.p2t":"Полное ранжирование","res.p2":"По всему каталогу.",
+ "res.p3t":"Cold set","res.p3":"10 % исполнителей нет в обучении.",
+ "m.NDCG@10":"NDCG@10 — тёплые","m.HR@10":"HR@10 — тёплые","m.Coverage@10":"Coverage@10","m.cold_NDCG@10":"NDCG@10 — холодные","m.cold_HR@10":"HR@10 — холодные",
+ "mn.NDCG@10":"Насколько высоко правильный ответ.","mn.HR@10":"Попал ли ответ в топ-10.","mn.Coverage@10":"Какая доля каталога рекомендуется.","mn.cold_NDCG@10":"Только новые исполнители.","mn.cold_HR@10":"Новые исполнители: попадание в топ-10.",
+ "abl.variant":"Вариант","abl.what":"Что изменено",
+ "abl.HyCoMus":"полная модель","abl.HyCoMus-CFonly":"без контентной ветви","abl.HyCoMus-ContentOnly":"без CF-ветви","abl.HyCoMus-Concat":"конкатенация вместо attention","abl.HyCoMus-noSSL":"без SSL-предобучения","abl.HyCoMus-BCE":"BCE вместо BPR","abl.HyCoMus-d32":"d = 32","abl.HyCoMus-d128":"d = 128",
+ "np.idle":"Выберите трек","np.hint":"нажмите на любую строку",
+ "err":"Ошибка: "
+}};
+let LANG = (()=>{try{return localStorage.getItem('hy.lang')||'kk'}catch(e){return 'kk'}})();
+const t = k => (T[LANG][k] ?? T.kk[k] ?? k);
+
+/* ===================================================================
+   data
+   =================================================================== */
+const D = window.HYCOMUS_DEMO || null;          // офлайн-деректер (export_demo.py)
+const CAT = D ? D.catalog : {};
+let LIVE = false;
+
+const FALLBACK_METRICS = {
+ "Popularity":{"HR@10":.0865,"NDCG@10":.0474,"Coverage@10":.0065,"cold_HR@10":.0259,"cold_NDCG@10":.0159},
+ "ItemKNN":{"HR@10":.2488,"NDCG@10":.1512,"Coverage@10":.3842,"cold_HR@10":.0259,"cold_NDCG@10":.0159},
+ "Item2Vec":{"HR@10":.0996,"NDCG@10":.0488,"Coverage@10":.0601,"cold_HR@10":.0674,"cold_NDCG@10":.0273},
+ "BPR-MF":{"HR@10":.2578,"NDCG@10":.1508,"Coverage@10":.1695,"cold_HR@10":.0259,"cold_NDCG@10":.0159},
+ "LightGCN":{"HR@10":.1909,"NDCG@10":.1141,"Coverage@10":.0721,"cold_HR@10":.0259,"cold_NDCG@10":.0159},
+ "HyCoMus":{"HR@10":.216,"NDCG@10":.1231,"Coverage@10":.2746,"cold_HR@10":.2902,"cold_NDCG@10":.1501},
+ "HyCoMus-BCE":{"HR@10":.2363,"NDCG@10":.1372,"Coverage@10":.2694,"cold_HR@10":.2435,"cold_NDCG@10":.1302},
+ "HyCoMus-CFonly":{"HR@10":.2118,"NDCG@10":.1267,"Coverage@10":.3464,"cold_HR@10":.0104,"cold_NDCG@10":.0048},
+ "HyCoMus-ContentOnly":{"HR@10":.2512,"NDCG@10":.1453,"Coverage@10":.3206,"cold_HR@10":.2539,"cold_NDCG@10":.1178},
+ "HyCoMus-Concat":{"HR@10":.2261,"NDCG@10":.1323,"Coverage@10":.3213,"cold_HR@10":.228,"cold_NDCG@10":.1116},
+ "HyCoMus-noSSL":{"HR@10":.2458,"NDCG@10":.1439,"Coverage@10":.3927,"cold_HR@10":.228,"cold_NDCG@10":.1244},
+ "HyCoMus-d32":{"HR@10":.2375,"NDCG@10":.1381,"Coverage@10":.3338,"cold_HR@10":.2228,"cold_NDCG@10":.1076},
+ "HyCoMus-d128":{"HR@10":.2494,"NDCG@10":.1492,"Coverage@10":.4217,"cold_HR@10":.2487,"cold_NDCG@10":.1258}};
+let METRICS = D ? D.metrics : FALLBACK_METRICS;
+
+/* ===================================================================
+   helpers
+   =================================================================== */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (x, d=3) => (x==null||isNaN(x)) ? '—' : Number(x).toFixed(d);
+const pct = x => Math.round(x*100) + '%';
+function hash(s){let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function cover(name, extra='', label=null, css=''){
+  const h = hash(name), a = h%360, b = (a + 40 + (h>>8)%80)%360, ang = (h>>4)%360;
+  const ini = String(name).replace(/[^\p{L}\p{N} ]/gu,'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase() || '♪';
+  const c1=`hsl(${a} 68% 52%)`, c2=`hsl(${b} 72% 24%)`, c3=`hsl(${(a+180)%360} 85% 70%)`;
+  const r = k => ((h >> k) & 255) / 255;
+  let art = '';
+  switch (h % 5) {
+    case 0: art = [0,1,2,3,4].map(k=>`<circle cx="${20+r(k)*60}" cy="${20+r(k+3)*60}" r="${54-k*10}" fill="none" stroke="${c3}" stroke-opacity="${.10+k*.07}" stroke-width="5"/>`).join(''); break;
+    case 1: art = [0,1,2,3,4,5,6].map(k=>`<path d="M-10 ${22+k*12} Q 25 ${10+k*12+r(k)*20} 50 ${22+k*12} T 110 ${22+k*12}" fill="none" stroke="${c3}" stroke-opacity="${.12+k*.05}" stroke-width="4"/>`).join(''); break;
+    case 2: art = `<circle cx="${30+r(2)*40}" cy="${35+r(5)*30}" r="${26+r(7)*14}" fill="${c3}" fill-opacity=".55"/><circle cx="${70-r(3)*20}" cy="${70-r(6)*20}" r="${12+r(9)*10}" fill="#fff" fill-opacity=".18"/>`; break;
+    case 3: art = Array.from({length:36},(_,k)=>`<circle cx="${10+(k%6)*16}" cy="${10+Math.floor(k/6)*16}" r="${1.5+((h>>(k%24))&3)*1.6}" fill="${c3}" fill-opacity=".5"/>`).join(''); break;
+    default: art = [0,1,2,3,4,5].map(k=>`<rect x="${k*18-6}" y="${100-(20+r(k*3)*70)}" width="12" height="${20+r(k*3)*70}" rx="6" fill="${c3}" fill-opacity="${.2+k*.08}"/>`).join('');
+  }
+  const svg = `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${h}" gradientTransform="rotate(${ang%90})"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="100" height="100" fill="url(#g${h})"/>${art}</svg>`;
+  return `<div class="cv ${extra}" style="background:${c2};${css}">${svg}<span>${esc(label ?? ini)}</span></div>`;
+}
+const item = id => CAT[id] || {name:`#${id}`, tags:[], plays:0};
+
+/* ===================================================================
+   navigation
+   =================================================================== */
+const VIEWS = ['home','idea','model','listen','results'];
+function go(v){
+  if(!VIEWS.includes(v)) v='home';
+  $$('#nav button').forEach(b=>b.classList.toggle('on', b.dataset.v===v));
+  $$('.view').forEach(s=>s.classList.toggle('on', s.id==='v-'+v));
+  $('#main').scrollTop = 0; window.scrollTo(0,0);
+  if(location.hash !== '#'+v) history.replaceState(null,'','#'+v);
+  if(v==='results') drawBars();
+  const hero = $('#v-'+v+' .hero');
+  $('#topbar').style.setProperty('--tbc', hero ? getComputedStyle(hero).getPropertyValue('--hc') : '#0d1120');
+  reveal();
+  $('#tbTitle').textContent = $('#v-'+v+' h1').textContent;
+  $('#topbar').classList.remove('solid');
+}
+$('#main').addEventListener('scroll', ()=>$('#topbar').classList.toggle('solid', $('#main').scrollTop > ($('#v-home').classList.contains('on') ? 420 : 180)));
+function renderHeroCovers(){ $$('.hcv').forEach(el=>el.innerHTML = cover(el.dataset.cover, '', el.dataset.cover==='HyCoMus' ? 'Hy' : null)); }
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-v],[data-go]');
+  if(b) go(b.dataset.v || b.dataset.go);
+});
+
+/* ===================================================================
+   home
+   =================================================================== */
+const SHELF = [
+  {v:'idea',  name:'Concept', title:()=>t('nav.idea'),    sub:()=>t('shelf.idea')},
+  {v:'model', name:'Model Arch', title:()=>t('nav.model'),   sub:()=>t('shelf.model')},
+  {v:'listen',name:'For You Mix', title:()=>t('nav.listen'),  sub:()=>t('shelf.listen')},
+  {v:'results',name:'Top Charts', title:()=>t('nav.results'), sub:()=>t('shelf.results')},
+];
+const STEPS = [
+  {k:'s1', go:'idea',    c:'#7dd3fc', tech:['Last.fm-2k','k-core','leave-one-out','TF-IDF'], ic:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>'},
+  {k:'s2', go:'results', c:'#fbbf24', tech:['Popularity','ItemKNN','BPR-MF','Item2Vec','LightGCN'], ic:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'},
+  {k:'s3', go:'model',   c:'#a78bfa', tech:['PyTorch','Embeddings','MLP','Attention','InfoNCE','BPR'], ic:'<circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 7l3 4M7 17l3-4M14 12h3"/>'},
+  {k:'s4', go:'listen',  c:'#34d399', tech:['FastAPI','REST','Docker'], ic:'<path d="M5 12h14M13 6l6 6-6 6"/>'},
+];
+function renderHome(){
+  const s = D ? D.stats : null;
+  $('#homeStats').innerHTML = s ? [[s.users,'st.users'],[s.items,'st.items'],[s.interactions,'st.inter'],[s.cold,'st.cold']]
+    .map(([v,k])=>`<span><b>${Number(v).toLocaleString('ru-RU')}</b>${t(k)}</span>`).join('') : '';
+  $('#aiSteps').innerHTML = STEPS.map((x,n)=>`<button class="step rv" data-go="${x.go}" style="--sc:${x.c};transition-delay:${n*80}ms"><span class="no">0${n+1}</span>
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${x.ic}</svg></div>
+    <h3>${t('ai.'+x.k+'t')}</h3><p>${t('ai.'+x.k)}</p><div class="tech">${x.tech.slice(0,3).map(z=>`<span>${z}</span>`).join('')}</div></button>`).join('');
+  if(D && D.users.length){
+    const u = D.users[0];
+    $('#homeRecs').innerHTML = u.recs.slice(0,6).map((r,n)=>{const it=item(r.id);
+      return `<button class="card rv" style="transition-delay:${n*60}ms" data-play="home:${r.id}"><div class="cvwrap">${cover(it.name)}<span class="fab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span></div><b>${esc(it.name)}</b><small>${esc(it.tags.slice(0,3).join(' · '))}</small></button>`}).join('');
+  } else $('#homeRecs').innerHTML = '';
+  reveal();
+}
+const RV_OBS = 'IntersectionObserver' in window ? new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); RV_OBS.unobserve(e.target); } }), {root:null, threshold:.12}) : null;
+function reveal(){ $$('.rv:not(.in)').forEach(el=> RV_OBS ? RV_OBS.observe(el) : el.classList.add('in')); }
+document.addEventListener('click', e=>{ const b = e.target.closest('[data-scroll]'); if(b) $('#'+b.dataset.scroll).scrollIntoView({behavior:'smooth', block:'center'}); });
+
+/* ===================================================================
+   galaxy — t-SNE картасы (export_demo.py → D.galaxy)
+   =================================================================== */
+const GAL = D && D.galaxy ? D.galaxy : null;
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clusterColor = g => `hsl(${(g*137.5+205)%360} 85% 68%)`;
+const clusterOf = id => GAL && GAL.g[id] >= 0 ? GAL.clusters[GAL.g[id]] : '';
+function listenerName(u){
+  if(!GAL) return `${t('listen.user')} #${u.id}`;
+  const c = {}; u.history.forEach(i=>{ const g = GAL.g[i]; if(g>=0) c[g]=(c[g]||0)+1; });
+  const best = Object.entries(c).sort((a,b)=>b[1]-a[1])[0];
+  return best ? GAL.clusters[best[0]] : `${t('listen.user')} #${u.id}`;
+}
+class Galaxy{
+  constructor(wrap, {onPick=null, labels=true, density=1}={}){
+    this.wrap = wrap; this.onPick = onPick; this.labels = labels;
+    this.c = document.createElement('canvas'); wrap.prepend(this.c); this.x = this.c.getContext('2d');
+    this.tip = document.createElement('div'); this.tip.className = 'gtip'; wrap.append(this.tip);
+    this.pts = [];
+    GAL.x.forEach((x,i)=>{ if(x!=null && (density>=1 || hash('d'+i)%100 < density*100))
+      this.pts.push({i, x, y:GAL.y[i], g:GAL.g[i], r:.55+Math.log1p(GAL.p[i])*.36, ph:(hash('s'+i)%6283)/1000, z:.3+(hash('z'+i)%70)/100, col:clusterColor(GAL.g[i])}); });
+    this.by = new Map(this.pts.map(p=>[p.i,p]));
+    this.focus = null; this.hover = -1; this.mx = this.my = 0; this.tmx = this.tmy = 0;
+    new ResizeObserver(()=>this.resize()).observe(wrap); this.resize();
+    wrap.addEventListener('pointermove', e=>{ const b = this.c.getBoundingClientRect(); this.px = e.clientX-b.left; this.py = e.clientY-b.top; this.tmx = (this.px/this.W-.5); this.tmy = (this.py/this.H-.5); });
+    wrap.addEventListener('pointerleave', ()=>{ this.px = this.py = null; this.tmx = this.tmy = 0; });
+    wrap.addEventListener('click', ()=>{ if(this.hover>=0 && this.onPick) this.onPick(this.pts[this.hover].i); });
+    this.vis = true; new IntersectionObserver(es=>this.vis = es[0].isIntersecting).observe(wrap);
+    const loop = tm => { if(this.vis && wrap.offsetParent) this.draw(tm); if(!REDUCED) requestAnimationFrame(loop); };
+    requestAnimationFrame(loop); if(REDUCED) setInterval(()=>wrap.offsetParent && this.draw(performance.now()), 600);
+  }
+  resize(){ const d = Math.min(devicePixelRatio||1, 2); this.W = this.wrap.clientWidth; this.H = this.wrap.clientHeight;
+    this.c.width = this.W*d; this.c.height = this.H*d; this.c.style.width = this.W+'px'; this.c.style.height = this.H+'px'; this.x.setTransform(d,0,0,d,0,0); }
+  setFocus(f){ this.focus = f ? {...f, set:new Set([...(f.history||[]), ...(f.recs||[]), ...(f.center!=null?[f.center]:[])]), t0:performance.now()} : null; }
+  pos(p, tm){ const pad = Math.min(48, this.W*.06), drift = REDUCED ? 0 : 1.4;
+    return [pad + p.x*(this.W-2*pad) + Math.sin(tm*.00035+p.ph)*drift - this.mx*24*p.z,
+            pad + p.y*(this.H-2*pad) + Math.cos(tm*.0003+p.ph*1.3)*drift - this.my*18*p.z]; }
+  draw(tm){
+    const x = this.x, W = this.W, H = this.H, F = this.focus;
+    this.mx += (this.tmx-this.mx)*.05; this.my += (this.tmy-this.my)*.05;
+    x.clearRect(0,0,W,H); x.globalCompositeOperation = 'lighter';
+    const k = F ? Math.min(1, (tm-F.t0)/700) : 0;
+    let best = -1, bd = 14*14;
+    for(let n=0; n<this.pts.length; n++){
+      const p = this.pts[n], [px,py] = this.pos(p, tm); p.sx = px; p.sy = py;
+      if(this.px!=null){ const dx = px-this.px, dy = py-this.py, d = dx*dx+dy*dy; if(d<bd){ bd = d; best = n; } }
+      if(F && F.set.has(p.i)) continue;
+      let a = .38 + .3*Math.sin(tm*.0016 + p.ph*3); if(F) a *= 1 - .72*k;
+      x.globalAlpha = a; x.fillStyle = p.col; x.beginPath(); x.arc(px, py, p.r, 0, 6.2832); x.fill();
+      if(p.r > 2.6){ x.globalAlpha = a*.12; x.beginPath(); x.arc(px, py, p.r*3.2, 0, 6.2832); x.fill(); }
+    }
+    this.hover = best;
+    if(this.labels && GAL.centers){
+      x.globalCompositeOperation = 'source-over'; x.font = '700 10.5px Manrope, Segoe UI, sans-serif'; x.textAlign = 'center';
+      GAL.centers.forEach(([cx,cy],g)=>{ const pad = Math.min(48, W*.06);
+        x.globalAlpha = (F ? .12 : .42); x.fillStyle = clusterColor(g);
+        x.fillText(GAL.clusters[g].toUpperCase(), pad + cx*(W-2*pad) - this.mx*14, pad + cy*(H-2*pad) - this.my*10); });
+      x.globalCompositeOperation = 'lighter';
+    }
+    if(F) this.drawFocus(tm, k, F);
+    x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
+    if(best >= 0){ const p = this.pts[best];
+      this.tip.innerHTML = `${esc(GAL.n[p.i])}<small>${esc(GAL.clusters[p.g]||'')} · ${t('gal.region')}</small>`;
+      this.tip.style.left = p.sx+'px'; this.tip.style.top = p.sy+'px'; this.tip.style.opacity = 1;
+      x.strokeStyle = '#fff'; x.lineWidth = 1.5; x.beginPath(); x.arc(p.sx, p.sy, p.r+5, 0, 6.2832); x.stroke();
+      this.wrap.style.cursor = this.onPick ? 'pointer' : 'crosshair';
+    } else { this.tip.style.opacity = 0; this.wrap.style.cursor = 'crosshair'; }
+  }
+  drawFocus(tm, k, F){
+    const x = this.x, P = id => this.by.get(id);
+    const hist = (F.history||[]).map(P).filter(Boolean), recs = (F.recs||[]).map(P).filter(Boolean);
+    let cx, cy; const cp = F.center!=null ? P(F.center) : null;
+    if(cp){ [cx,cy] = this.pos(cp, tm); }
+    else if(hist.length){ const q = hist.map(p=>this.pos(p,tm)); cx = q.reduce((s,v)=>s+v[0],0)/q.length; cy = q.reduce((s,v)=>s+v[1],0)/q.length; }
+    else return;
+    // history: thin white threads
+    hist.forEach(p=>{ const [px,py] = this.pos(p,tm);
+      x.globalAlpha = .28*k; x.strokeStyle = '#ffffff'; x.lineWidth = 1; x.beginPath(); x.moveTo(cx,cy); x.lineTo(px,py); x.stroke();
+      x.globalAlpha = .95*k; x.fillStyle = '#ffffff'; x.beginPath(); x.arc(px,py,p.r+1.6,0,6.2832); x.fill(); });
+    // recommendations: animated beams
+    const acc = getComputedStyle(document.documentElement).getPropertyValue('--acc').trim() || '#1fd18a';
+    recs.forEach((p,j)=>{ const [px,py] = this.pos(p,tm), pr = Math.max(0, Math.min(1, (tm-F.t0-250-j*110)/650));
+      if(pr<=0) return; const ex = cx+(px-cx)*pr, ey = cy+(py-cy)*pr;
+      const gr = x.createLinearGradient(cx,cy,ex,ey); gr.addColorStop(0,'rgba(255,255,255,0)'); gr.addColorStop(1,acc);
+      x.globalAlpha = .85; x.strokeStyle = gr; x.lineWidth = 1.6; x.beginPath(); x.moveTo(cx,cy); x.lineTo(ex,ey); x.stroke();
+      if(pr>=1){ const pulse = 1 + .35*Math.sin(tm*.004 + j);
+        x.globalAlpha = .25; x.fillStyle = acc; x.beginPath(); x.arc(px,py,(p.r+6)*pulse,0,6.2832); x.fill();
+        x.globalAlpha = 1; x.beginPath(); x.arc(px,py,p.r+2.4,0,6.2832); x.fill();
+        if(j<3){ x.globalCompositeOperation='source-over'; x.globalAlpha = .9; x.fillStyle = '#fff'; x.font = '700 12px Manrope, Segoe UI, sans-serif'; x.textAlign = 'left';
+          x.fillText(GAL.n[p.i], px+9, py+4); x.globalCompositeOperation='lighter'; } } });
+    // centre: listener / new artist
+    const pulse = (tm*.0012) % 1;
+    x.globalAlpha = (1-pulse)*.6*k; x.strokeStyle = '#fff'; x.lineWidth = 1.5; x.beginPath(); x.arc(cx,cy,8+pulse*26,0,6.2832); x.stroke();
+    x.globalAlpha = k; x.fillStyle = '#fff'; x.beginPath(); x.arc(cx,cy,5,0,6.2832); x.fill();
+  }
+}
+let G_HOME = null, G_LISTEN = null, G_COLD = null, HOME_I = 0;
+function userFocus(u, recs){ return {history:u ? u.history : [], recs:(recs||[]).map(r=>r.id)}; }
+function capUser(u, recs){ return t('gal.user').replace('{n}', esc(listenerName(u))).replace('{h}', u.n_history).replace('{r}', (recs||[]).length); }
+function initGalaxies(){
+  if(!GAL) return;
+  G_HOME = new Galaxy($('#galHome'), {onPick: id=>{ const u = D.users.find(u=>u.history.includes(id)); if(u){ go('listen'); showUser(u.id); } }});
+  const cycle = () => { if(!$('#v-home').classList.contains('on') || G_HOME.px!=null) return;
+    const u = D.users[HOME_I++ % D.users.length];
+    if(HOME_I % 3 === 0){ G_HOME.setFocus(null); $('#galCap').innerHTML = t('gal.cap'); return; }
+    G_HOME.setFocus(userFocus(u, u.recs.slice(0,8))); $('#galCap').innerHTML = capUser(u, u.recs.slice(0,8)); };
+  $('#galCap').innerHTML = t('gal.cap'); setTimeout(cycle, 2600); setInterval(cycle, 6500);
+  const playId = (list, id) => { const n = list.findIndex(r=>r.id===id); if(n>=0){ QUEUE = list; QI = n; PLAYING = true; renderPlayer(); } };
+  G_LISTEN = new Galaxy($('#galListen'), {labels:true, onPick: id=>playId(LISTS.rec||[], id)});
+  G_COLD = new Galaxy($('#galCold'), {labels:true, onPick: id=>playId(LISTS.cold||[], id)});
+}
+
+/* ===================================================================
+   idea
+   =================================================================== */
+const WEEKS = [['2–4','MLP, Dropout, LayerNorm, Adam'],['8','Attention'],['9','word2vec → Item2Vec'],['13','SimCLR, InfoNCE'],['14','GCN → LightGCN'],['15','FastAPI, Docker']];
+function renderIdea(){
+  if($('#weeks')) $('#weeks').innerHTML = WEEKS.map(([w,x])=>`<div class="wk"><b>${LANG==='kk'?w+'-апта':'нед. '+w}</b>${x}</div>`).join('');
+}
+
+/* ===================================================================
+   model diagram
+   =================================================================== */
+const N = {
+ u:   {x:20, y:30, w:140,h:56,c:'',   l:'user u',       s:'one-hot ID'},
+ i:   {x:20, y:170,w:140,h:56,c:'cfn',l:'item i',       s:'one-hot ID'},
+ x:   {x:20, y:310,w:140,h:56,c:'',   l:'x_i',          s:'TF-IDF tags + num'},
+ pu:  {x:205,y:30, w:140,h:56,c:'cf', l:'p_u',          s:'Embedding d=64'},
+ qi:  {x:205,y:170,w:140,h:56,c:'cf cfn',l:'q_i',       s:'Embedding d=64'},
+ enc: {x:205,y:310,w:140,h:56,c:'cnt',l:'Encoder',      s:'MLP 256 → 64'},
+ vcf: {x:395,y:100,w:150,h:56,c:'cf cfn',l:'p_u ⊙ q_i', s:'CF vector'},
+ vcn: {x:395,y:240,w:150,h:56,c:'cnt',l:'p_u ⊙ c_i',    s:'content vector'},
+ ssl: {x:395,y:370,w:150,h:50,c:'ac', l:'SSL',          s:'InfoNCE, τ=0.2'},
+ att: {x:595,y:165,w:150,h:66,c:'ac', l:'Attention α',  s:'softmax gate'},
+ mlp: {x:795,y:165,w:140,h:66,c:'',   l:'MLP',          s:'128 → 64 → 1'},
+ out: {x:795,y:320,w:140,h:56,c:'ac', l:'ŷ_ui',         s:'score'},
+};
+const E = [
+ ['u','pu','mx'],['i','qi','cf'],['x','enc','cnt'],
+ ['pu','vcf','cf'],['qi','vcf','cf'],['pu','vcn','cnt'],['enc','vcn','cnt'],
+ ['vcf','att','cf'],['vcn','att','cnt'],['att','mlp','mx'],['enc','mlp','cnt',true],['mlp','out','mx'],['ssl','enc','ssl'],
+];
+const NI = {
+ kk:{
+  u:['Пайдаланушы','Тыңдаушының ID-і.',''], i:['Орындаушы','Орындаушының ID-і.',''],
+  x:['Тегтер','TF-IDF вектор + сандық белгілер.','x_i'],
+  pu:['Тыңдаушы векторы','Талғам — 64 сан.','p_u'], qi:['Орындаушы векторы','Жаңа орындаушыда — нөл.','q_i'],
+  enc:['Энкодер','Тегтерді векторға айналдырады.','c_i = MLP(x_i)'],
+  vcf:['CF сигналы','Тыңдаушы × орындаушы.','p_u ⊙ q_i'], vcn:['Контент сигналы','Тыңдаушы × тегтер.','p_u ⊙ c_i'],
+  ssl:['SSL','Энкодерді алдын ала оқыту.','InfoNCE'],
+  att:['Attention','Қай сигналға сенуді шешеді.','α = softmax(·)'],
+  mlp:['Болжам','Екі сигналдан ұпай шығарады.','ŷ = MLP(h ‖ c_i)'], out:['Ұпай','Ең жоғары 10-ы — ұсыныс.','top-10'],
+ },
+ ru:{
+  u:['Пользователь','ID слушателя.',''], i:['Исполнитель','ID исполнителя.',''],
+  x:['Теги','TF-IDF-вектор + числовые признаки.','x_i'],
+  pu:['Вектор слушателя','Вкус — 64 числа.','p_u'], qi:['Вектор исполнителя','У нового исполнителя — ноль.','q_i'],
+  enc:['Энкодер','Превращает теги в вектор.','c_i = MLP(x_i)'],
+  vcf:['CF-сигнал','Слушатель × исполнитель.','p_u ⊙ q_i'], vcn:['Контент-сигнал','Слушатель × теги.','p_u ⊙ c_i'],
+  ssl:['SSL','Предобучение энкодера.','InfoNCE'],
+  att:['Attention','Решает, какому сигналу верить.','α = softmax(·)'],
+  mlp:['Предсказание','Из двух сигналов — скор.','ŷ = MLP(h ‖ c_i)'], out:['Скор','Топ-10 — рекомендация.','top-10'],
+ }};
+let SEL = 'att';
+function renderDiagram(){
+  const c = n => ({x:n.x+n.w/2, y:n.y+n.h/2});
+  const path = (a,b,curve) => {
+    const A=N[a],B=N[b];
+    if(a==='mlp'&&b==='out') return `M${A.x+A.w/2},${A.y+A.h} L${B.x+B.w/2},${B.y}`;
+    if(a==='ssl') return `M${A.x},${A.y+A.h/2} C${A.x-30},${A.y+A.h/2} ${B.x+B.w+30},${B.y+B.h/2} ${B.x+B.w},${B.y+B.h/2}`;
+    if(curve) { const x1=A.x+A.w, y1=A.y+A.h/2+10, x2=B.x, y2=B.y+B.h-12; return `M${x1},${y1} C${x1+260},${y1+70} ${x2-160},${y2+40} ${x2},${y2}`; }
+    const x1=A.x+A.w, y1=c(A).y, x2=B.x, y2=c(B).y, m=(x2-x1)/2;
+    return `M${x1},${y1} C${x1+m},${y1} ${x2-m},${y2} ${x2},${y2}`;
+  };
+  const edges = E.map(([a,b,k,cv])=>`<path class="edge ${k}" d="${path(a,b,cv)}" marker-end="url(#ar-${k})"/><path class="edge ${k} flow" d="${path(a,b,cv)}" style="opacity:.55;stroke-width:3"/>`).join('');
+  const markers = ['cf','cnt','mx','ssl'].map(k=>`<marker id="ar-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(${k==='cf'?'--cf':k==='cnt'?'--cnt':k==='ssl'?'--acc':'--dim'})"/></marker>`).join('');
+  const nodes = Object.entries(N).map(([k,n])=>`<g class="node ${n.c} ${k===SEL?'sel':''}" data-n="${k}" tabindex="0"><rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="10"/>
+     <text x="${n.x+n.w/2}" y="${n.y+n.h/2-9}">${esc(k==='qi'&&COLD?'q_i = 0':n.l)}</text><text class="s" x="${n.x+n.w/2}" y="${n.y+n.h/2+11}">${esc(n.s)}</text></g>`).join('');
+  $('#diag').innerHTML = `<svg viewBox="0 0 950 430" role="img" aria-label="HyCoMus architecture"><defs>${markers}</defs><g class="${COLD?'cold':''}">${edges}${nodes}</g></svg>`;
+  $$('#diag .node').forEach(g=>{
+    const f=()=>{SEL=g.dataset.n;renderDiagram()};
+    g.addEventListener('click',f); g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}});
+  });
+  const [h,p,fm] = NI[LANG][SEL];
+  $('#nodeInfo').innerHTML = `<h3>${esc(h)}</h3><p>${esc(p)}</p>${fm?`<div class="formula">${esc(fm)}</div>`:''}`;
+  renderGate();
+}
+let COLD = false;
+function gateStats(){
+  if(!D) return {warm:.6, cold:.1};
+  if(D.gate) return D.gate;
+  const rs = D.users.flatMap(u=>u.recs);
+  const warmR = rs.filter(r=>!item(r.id).cold), coldR = rs.filter(r=>item(r.id).cold);
+  const avg = a => a.length ? a.reduce((s,r)=>s+r.cf,0)/a.length : null;
+  return {warm: avg(warmR) ?? .6, cold: avg(coldR)};
+}
+function renderGate(){
+  const g = gateStats();
+  const a = COLD ? (g.cold ?? 0.05) : g.warm;
+  $('#gA').style.width = a*100+'%'; $('#gB').style.width = (1-a)*100+'%';
+  $('#gAl').textContent = `α_CF ${pct(a)}` + (COLD ? ' · v_CF = 0' : '');
+  $('#gBl').textContent = `α_content ${pct(1-a)} · ${t(COLD?'gate.cold':'gate.warm')}${COLD&&g.cold==null?' *':''}`;
+}
+$('#coldT').addEventListener('click',()=>{COLD=!COLD;$('#coldT').classList.toggle('on',COLD);$('#coldT').setAttribute('aria-checked',COLD);renderDiagram()});
+$('#coldT').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#coldT').click()}});
+
+/* ===================================================================
+   listen
+   =================================================================== */
+let CUR_USER = D && D.users.length ? D.users[0].id : 0;
+let QUEUE = [], QI = -1, PLAYING = false;
+
+function trackTable(rows, kind){
+  if(!rows.length) return `<div class="empty">—</div>`;
+  const head = kind==='hist' ? '' : `<tr><th class="num">#</th><th>${t('th.title')}</th><th class="hide-m c-why">${t('th.why')}</th><th class="hide-m c-sc" style="text-align:right">${t('th.score')}</th></tr>`;
+  return `<table class="tl">${head}${rows.map((r,n)=>{
+    const it = r.name ? {...item(r.id), name:r.name} : item(r.id);
+    const mix = r.cf!=null ? `<div class="mix" title="α_CF ${pct(r.cf)}"><i class="a" style="width:${r.cf*100}%"></i><i class="b" style="width:${(1-r.cf)*100}%"></i></div><div class="why" style="margin-top:3px">${t(r.cf>=.5?'why.cf':'why.cnt')}</div>` : (r.score!=null&&kind!=='hist' ? `<div class="why">${t('why.sim')}</div>` : '');
+    return `<tr class="row" data-play="${kind}:${r.id}" data-idx="${n}"><td class="num">${n+1}</td>
+      <td><div class="ti">${cover(it.name)}<div style="min-width:0"><div class="tname">${esc(it.name)}${it.cold?'<span class="badge">NEW</span>':''}</div><div class="tags">${esc((it.tags||[]).slice(0,3).join(' · ')||'—')}</div></div></div></td>
+      ${kind==='hist'?'':`<td class="hide-m">${mix}</td><td class="hide-m score" style="text-align:right">${fmt(r.score)}</td>`}</tr>`;
+  }).join('')}</table>`;
+}
+const LISTS = {};
+function renderUsers(){
+  if(!D){ $('#users').innerHTML = `<div class="empty">python export_demo.py</div>`; return; }
+  $('#users').innerHTML = D.users.map(u=>`<button class="user ${u.id===CUR_USER?'on':''}" data-user="${u.id}">${cover('listener'+u.id,'av','#'+u.id)}<span class="gname">${esc(listenerName(u))}</span><small>#${u.id} · ${u.n_history} ${t('listen.nHist')}</small></button>`).join('');
+}
+async function showUser(uid){
+  CUR_USER = uid; renderUsers();
+  const u = D ? D.users.find(x=>x.id===uid) : null;
+  LISTS.hist = u ? u.history.map(id=>({id})) : [];
+  $('#hist').innerHTML = u ? trackTable(LISTS.hist,'hist') : `<div class="empty">—</div>`;
+  $('#recErr').textContent = '';
+  if(LIVE){
+    $('#recs').innerHTML = `<div class="empty">…</div>`;
+    try{
+      const r = await fetch(`${API}/recommend?user_id=${uid}&k=12`);
+      if(!r.ok) throw new Error((await r.json()).detail || r.statusText);
+      LISTS.rec = (await r.json()).map(d=>({id:d.item_id, name:d.name, score:d.score, cf:d.cf_weight}));
+    }catch(e){ $('#recErr').textContent = t('err')+e.message; LISTS.rec = u ? u.recs : []; }
+  } else LISTS.rec = u ? u.recs : [];
+  $('#recs').innerHTML = trackTable(LISTS.rec,'rec');
+  if(G_LISTEN && u){ G_LISTEN.setFocus(userFocus(u, LISTS.rec)); $('#galListenCap').innerHTML = capUser(u, LISTS.rec); }
+}
+document.addEventListener('click', e=>{
+  const u = e.target.closest('[data-user]'); if(u) showUser(+u.dataset.user);
+  const p = e.target.closest('[data-play]');
+  if(p){ const [kind,id] = p.dataset.play.split(':');
+    if(kind==='home'){ LISTS.home = D.users[0].recs; }
+    const list = LISTS[kind] || [];
+    QUEUE = list; QI = Math.max(0, list.findIndex(r=>String(r.id)===id)); PLAYING = true; renderPlayer(); }
+  const c = e.target.closest('[data-coldi]'); if(c) showCold(+c.dataset.coldi);
+  const tb = e.target.closest('[data-tab]');
+  if(tb){ $$('#listenTabs .chip').forEach(x=>x.classList.toggle('on',x===tb));
+    $('#tab-rec').hidden = tb.dataset.tab!=='rec'; $('#tab-cold').hidden = tb.dataset.tab!=='cold'; }
+});
+$('#uidGo').addEventListener('click',()=>showUser(+$('#uid').value||0));
+
+let COLD_I = 0;
+function renderColdGrid(){
+  if(!D){ $('#coldGrid').innerHTML = `<div class="empty">python export_demo.py</div>`; return; }
+  $('#coldGrid').innerHTML = D.cold.map((c,n)=>{const it=item(c.id);
+    return `<button class="card" data-coldi="${n}" style="${n===COLD_I?'outline:2px solid var(--acc)':''}">${cover(it.name)}<b>${esc(it.name)}<span class="badge">NEW</span></b><small>${esc(it.tags.slice(0,3).join(' · '))}</small></button>`}).join('');
+}
+async function showCold(n){
+  COLD_I = n; renderColdGrid();
+  const c = D.cold[n]; const it = item(c.id);
+  $('#coldTitle').innerHTML = `${t('listen.similarTo')} <span style="color:var(--acc)">${esc(it.name)}</span>`;
+  LISTS.cold = c.similar;
+  if(LIVE){ try{ const r = await fetch(`${API}/similar?item_id=${c.id}&k=8`); if(r.ok) LISTS.cold=(await r.json()).map(d=>({id:d.item_id,name:d.name,score:d.score})); }catch(e){} }
+  $('#coldList').innerHTML = trackTable(LISTS.cold,'cold');
+  if(G_COLD){ G_COLD.setFocus({center:c.id, history:[], recs:LISTS.cold.map(r=>r.id)});
+    $('#galColdCap').innerHTML = t('gal.cold').replace('{n}', esc(it.name)).replace('{r}', LISTS.cold.length); }
+}
+
+/* ===================================================================
+   player
+   =================================================================== */
+const DUR = 30; let POS = 0, TICK = null, NPP_OPEN = true;
+const mmss = x => `${Math.floor(x/60)}:${String(Math.floor(x%60)).padStart(2,'0')}`;
+function tick(){
+  if(!PLAYING || !QUEUE[QI]) return;
+  POS += .25;
+  if(POS >= DUR){ POS = 0; QI = (QI+1) % QUEUE.length; renderPlayer(); return; }
+  $('#tCur').textContent = mmss(POS); $('#tBar').style.width = (POS/DUR*100)+'%';
+}
+setInterval(tick, 250);
+function renderNpp(r, it){
+  const app = document.querySelector('.app');
+  app.classList.toggle('np-open', !!r && NPP_OPEN);
+  $('#npToggle').classList.toggle('on', !!r && NPP_OPEN);
+  if(!r) return;
+  $('#nppSrc').textContent = t('npp.title');
+  const tags = (it.tags||[]).map(x=>`<span>${esc(x)}</span>`).join('');
+  let why = '';
+  if(r.cf != null){
+    const a = r.cf;
+    why = `<div class="whybox"><h4>${t('npp.why')}</h4><div class="drow">
+      <div class="donut" style="background:conic-gradient(var(--cf) 0 ${a*360}deg,var(--cnt) ${a*360}deg 360deg)"><b>${pct(a)}<small>α_CF</small></b></div>
+      <div class="dleg"><span><i style="background:var(--cf)"></i>CF ${pct(a)}</span><span><i style="background:var(--cnt)"></i>Content ${pct(1-a)}</span></div></div>
+      <p>${t(a>=.5?'npp.cfTxt':'npp.cntTxt')}</p></div>
+      <div class="kv"><span>${t('npp.score')}</span><b>${fmt(r.score)}</b></div>`;
+  } else if(r.score != null){
+    why = `<div class="whybox"><h4>${t('npp.why')}</h4><p style="margin:0">${t('npp.simTxt')}</p></div>
+      <div class="kv"><span>${t('npp.sim')}</span><b>${fmt(r.score)}</b></div>`;
+  }
+  $('#nppBody').innerHTML = `${cover(it.name)}<h3>${esc(it.name)}</h3><div class="sub">${esc((it.tags||[]).slice(0,2).join(' · ') || '—')}</div>
+    <div class="tagchips">${tags}</div>${why}
+    <div class="kv"><span>${t('npp.plays')}</span><b>${(it.plays||0).toLocaleString('ru-RU')}</b></div>
+    <div class="kv"><span>${t('npp.status')}</span><b>${t(it.cold?'npp.new':'npp.known')}</b></div>`;
+}
+$('#npToggle').addEventListener('click',()=>{ NPP_OPEN = !NPP_OPEN; const r = QUEUE[QI]; renderNpp(r, r ? (r.name?{...item(r.id),name:r.name}:item(r.id)) : null); });
+$('#nppClose').addEventListener('click',()=>{ NPP_OPEN = false; renderNpp(null); });
+let LAST_KEY = null;
+/* 30 секундтық превью: iTunes Search API (орындаушы атауы бойынша), ақысыз, кілтсіз */
+const AUD = new Audio(); AUD.preload = 'auto';
+const PREVIEWS = {}; let AUD_KEY = null;
+async function findPreview(name){
+  if(name in PREVIEWS) return PREVIEWS[name];
+  let res = null;
+  try{
+    const r = await fetch('https://itunes.apple.com/search?media=music&entity=song&limit=5&term='+encodeURIComponent(name));
+    const j = await r.json();
+    const lc = name.toLowerCase();
+    const hit = (j.results||[]).find(x=>x.previewUrl && (x.artistName||'').toLowerCase().includes(lc)) || (j.results||[]).find(x=>x.previewUrl);
+    if(hit) res = {url:hit.previewUrl, track:hit.trackName, artist:hit.artistName};
+  }catch(e){}
+  PREVIEWS[name] = res; return res;
+}
+async function syncAudio(name, key){
+  if(key !== AUD_KEY){
+    AUD_KEY = key; AUD.pause(); AUD.removeAttribute('src');
+    const p = await findPreview(name);
+    if(AUD_KEY !== key) return;               // тыңдаушы басқа трекке ауысты
+    if(!p){ $('#npTags').textContent = 'превью табылмады'; return; }
+    AUD.src = p.url; AUD.currentTime = 0;
+    $('#npTags').textContent = '♪ ' + p.track + ' — ' + p.artist;
+  }
+  if(AUD.src){ if(PLAYING) AUD.play().catch(()=>{}); else AUD.pause(); }
+}
+function renderPlayer(){
+  const r = QUEUE[QI];
+  $('#player').classList.toggle('playing-now', PLAYING && !!r);
+  $('#ppI').innerHTML = PLAYING&&r ? '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>' : '<path d="M7 4v16l13-8z"/>';
+  $$('.tl tr.row').forEach(tr=>tr.classList.remove('playing'));
+  if(!r){ $('#npCv').outerHTML = cover('♪').replace('class="cv "','class="cv " id="npCv"');
+    $('#npName').textContent=t('np.idle'); $('#npTags').textContent=t('np.hint'); $('#npA').textContent=''; $('#npB').textContent='';
+    $('#npMa').style.width='0'; $('#npMb').style.width='0'; renderNpp(null); AUD.pause(); return; }
+  const it = r.name ? {...item(r.id), name:r.name} : item(r.id);
+  const key = QI + ':' + r.id;
+  if(key !== LAST_KEY){ POS = 0; LAST_KEY = key; $('#tCur').textContent='0:00'; $('#tBar').style.width='0'; }
+  renderNpp(r, it);
+  $('#npCv').outerHTML = cover(it.name).replace('class="cv "','class="cv " id="npCv"');
+  $('#npName').textContent = it.name;
+  $('#npTags').textContent = (it.tags||[]).slice(0,4).join(' · ') || '—';
+  if(r.cf!=null){
+    $('#npMa').style.width = r.cf*100+'%'; $('#npMb').style.width=(1-r.cf)*100+'%';
+    $('#npA').textContent = 'CF '+pct(r.cf); $('#npB').textContent = pct(1-r.cf);
+  } else {
+    $('#npMa').style.width='0'; $('#npMb').style.width='100%';
+    $('#npA').textContent=''; $('#npB').textContent = r.score!=null ? 'sim '+fmt(r.score) : '';
+  }
+  $$('.tl tr.row .num').forEach(td=>td.textContent = +td.parentElement.dataset.idx + 1);
+  $$(`.tl tr.row[data-play$=":${r.id}"]`).forEach(tr=>{tr.classList.add('playing'); if(PLAYING) tr.querySelector('.num').innerHTML='<span class="eq" style="justify-content:flex-end"><i></i><i></i><i></i></span>';});
+  syncAudio(it.name, key);
+}
+$('#ppB').addEventListener('click',()=>{ if(QI<0 && LISTS.rec){QUEUE=LISTS.rec;QI=0} PLAYING=!PLAYING; renderPlayer(); });
+$('#nextB').addEventListener('click',()=>{ if(QUEUE.length){QI=(QI+1)%QUEUE.length;PLAYING=true;renderPlayer()} });
+$('#prevB').addEventListener('click',()=>{ if(QUEUE.length){QI=(QI-1+QUEUE.length)%QUEUE.length;PLAYING=true;renderPlayer()} });
+document.addEventListener('keydown',e=>{ if(e.code==='Space' && !/INPUT|BUTTON/.test(e.target.tagName) && !e.target.closest('.node,.toggle')){e.preventDefault();$('#ppB').click()} });
+
+/* ===================================================================
+   results
+   =================================================================== */
+const MAIN = ['Popularity','ItemKNN','Item2Vec','BPR-MF','LightGCN','HyCoMus'];
+const MKEYS = ['cold_NDCG@10','NDCG@10','HR@10','cold_HR@10','Coverage@10'];
+let MK = 'cold_NDCG@10';
+function renderResults(){
+  $('#metricChips').innerHTML = MKEYS.map(k=>`<button class="chip ${k===MK?'on':''}" data-mk="${k}">${t('m.'+k)}</button>`).join('');
+  const bestCF = Math.max(...['ItemKNN','BPR-MF','LightGCN','Item2Vec'].map(m=>METRICS[m]?.['cold_NDCG@10']||0));
+  const h = METRICS.HyCoMus?.['cold_NDCG@10'] || 0;
+  $('#callout').innerHTML = `<b class="big">×${(h/bestCF).toFixed(1)}</b><p>${t('res.callout').replace('{h}',fmt(h)).replace('{b}',fmt(bestCF))}</p>`;
+  const ab = ['HyCoMus','HyCoMus-CFonly','HyCoMus-ContentOnly','HyCoMus-Concat','HyCoMus-noSSL','HyCoMus-BCE','HyCoMus-d32','HyCoMus-d128'].filter(m=>METRICS[m]);
+  const cols = ['NDCG@10','HR@10','cold_NDCG@10','cold_HR@10','Coverage@10'];
+  $('#abl').innerHTML = `<tr><th>${t('abl.variant')}</th><th>${t('abl.what')}</th>${cols.map(c=>`<th>${c.replace('cold_','cold ')}</th>`).join('')}</tr>` +
+    ab.map(m=>`<tr class="${m==='HyCoMus'?'me':''}"><td>${m}</td><td style="text-align:left;color:var(--mut)">${t('abl.'+m)}</td>${cols.map(c=>`<td>${fmt(METRICS[m][c])}</td>`).join('')}</tr>`).join('');
+  drawBars();
+}
+function drawBars(){
+  const vals = MAIN.filter(m=>METRICS[m]).map(m=>[m, METRICS[m][MK]||0]);
+  const max = Math.max(...vals.map(v=>v[1])) || 1;
+  $('#bars').innerHTML = vals.sort((a,b)=>b[1]-a[1]).map(([m,v])=>`<div class="br ${m==='HyCoMus'?'me':''}"><span class="lab">${m}</span><div class="trk"><i style="width:0" data-w="${v/max*100}"></i></div><span class="v">${fmt(v, MK.includes('Coverage')?3:4)}</span></div>`).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#bars .trk i').forEach(i=>i.style.width=i.dataset.w+'%')));
+  $('#metricNote').textContent = t('mn.'+MK);
+}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-mk]'); if(c){MK=c.dataset.mk; renderResults();}});
+
+/* ===================================================================
+   language / theme / API
+   =================================================================== */
+function applyLang(){
+  document.documentElement.lang = LANG==='kk'?'kk':'ru';
+  $$('[data-t]').forEach(el=>el.innerHTML = t(el.dataset.t));
+  $$('[data-lang]').forEach(b=>b.classList.toggle('on', b.dataset.lang===LANG));
+  $('#modeLbl').textContent = t(LIVE?'mode.live':'mode.demo');
+  if($('#tbTitle')) $('#tbTitle').textContent = ($('.view.on h1')||{}).textContent||'';
+  renderHeroCovers(); renderHome(); renderIdea(); renderDiagram(); renderUsers(); renderColdGrid(); renderResults(); renderPlayer();
+  if(LISTS.rec) $('#recs').innerHTML = trackTable(LISTS.rec,'rec');
+  if(LISTS.hist) $('#hist').innerHTML = trackTable(LISTS.hist,'hist');
+  if(D && D.cold.length) showCold(COLD_I);
+  if(G_HOME && !G_HOME.focus) $('#galCap').innerHTML = t('gal.cap');
+}
+$$('[data-lang]').forEach(b=>b.addEventListener('click',()=>{LANG=b.dataset.lang;try{localStorage.setItem('hy.lang',LANG)}catch(e){};applyLang()}));
+$('#themeBtn').addEventListener('click',()=>{
+  const cur = document.documentElement.dataset.theme==='light'?'dark':'light';
+  document.documentElement.dataset.theme = cur; try{localStorage.setItem('hy.theme',cur)}catch(e){}
+});
+try{ const th = localStorage.getItem('hy.theme'); if(th) document.documentElement.dataset.theme = th; }catch(e){}
+
+const API = location.protocol.startsWith('http') ? '' : 'http://localhost:8000';
+async function detectApi(){
+  try{
+    const ctl = new AbortController(); setTimeout(()=>ctl.abort(), 1500);
+    const r = await fetch(`${API}/health`, {signal:ctl.signal});
+    const j = await r.json();
+    LIVE = j.status==='ok';
+  }catch(e){ LIVE = false; }
+  $('#dot').classList.toggle('live', LIVE);
+  $('#modeLbl').textContent = t(LIVE?'mode.live':'mode.demo');
+  $('#liveIn').hidden = !LIVE;
+  if(LIVE){
+    try{ const m = await fetch(`${API}/metrics`); if(m.ok){ const s = await m.json();
+      METRICS = Object.fromEntries(Object.entries(s).map(([k,v])=>[k,Object.fromEntries(Object.entries(v).map(([a,b])=>[a,b.mean]))])); renderResults(); } }catch(e){}
+    showUser(CUR_USER);
+  }
+}
+
+initGalaxies();
+applyLang();
+showUser(CUR_USER);
+go((location.hash||'#home').slice(1));
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+detectApi();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Базалық шешім: BPR-MF
+model: bprmf
+dim: 64
+lr: 0.001
+weight_decay: 0.00001
+batch_size: 1024
+epochs: 60
+patience: 5
+n_neg: 4
+loss: bpr
+k: 10
+eval_mode: full
+seed: 42

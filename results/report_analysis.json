@@ -1,0 +1,231 @@
+{
+ "raw": {
+  "rows": 92834,
+  "users": 1892,
+  "artists": 17632,
+  "plays_sum": 69183975,
+  "plays_median": 260.0,
+  "plays_max": 352698,
+  "tag_assign": 186479,
+  "tags": 11946,
+  "tagged_artists": 12523,
+  "sparsity": 0.9972171848800758,
+  "top5pct_share": 0.5887282676605554,
+  "items_lt5": 0.8396098003629764,
+  "items_eq1": 0.605660163339383
+ },
+ "filtered": {
+  "rows": 77432,
+  "users": 1869,
+  "items": 4607,
+  "train": 65271,
+  "valid": 1869,
+  "test": 1869,
+  "n_feat": 304,
+  "cold_items": 460,
+  "sparsity": 0.991007240824934,
+  "user_med": 44.0,
+  "user_mean": 41.42964151952916,
+  "user_min": 5,
+  "user_max": 50,
+  "item_med": 6.0,
+  "item_mean": 16.807466898198395,
+  "item_max": 610,
+  "top5pct_share": 0.4304938526707304,
+  "cold_test": 193,
+  "cold_valid": 244,
+  "removed_train_cold": 8423,
+  "items_with_tags": 0.9542001302365964
+ },
+ "n_params": 538561,
+ "n_params_parts": {
+  "user_emb": 119616,
+  "item_emb": 294848,
+  "content": 95040,
+  "att_W": 4160,
+  "att_w": 64,
+  "mlp": 24833
+ },
+ "ckpt_test": {
+  "HR@10": 0.2159904534606205,
+  "NDCG@10": 0.12305881510513272,
+  "MRR": 0.10951698985238156,
+  "Coverage@10": 0.27458215758628174,
+  "Novelty@10": 9.490775501175294
+ },
+ "ckpt_cold": {
+  "HR@10": 0.29015544041450775,
+  "NDCG@10": 0.15006308476470645,
+  "MRR": 0.12583396023200316,
+  "Coverage@10": 0.07749077490774908,
+  "Novelty@10": 16.092550696570957
+ },
+ "by_activity": {
+  "1-20": {
+   "n": 110,
+   "share": 0.06563245823389022,
+   "HR": 0.10909090909090909,
+   "NDCG": 0.05332514488237307
+  },
+  "21-40": {
+   "n": 1138,
+   "share": 0.6789976133651552,
+   "HR": 0.19947275922671354,
+   "NDCG": 0.10762395837494577
+  },
+  "41-60": {
+   "n": 428,
+   "share": 0.2553699284009546,
+   "HR": 0.28738317757009346,
+   "NDCG": 0.18202042885152603
+  },
+  "61-1000000": {
+   "n": 0,
+   "share": 0.0,
+   "HR": NaN,
+   "NDCG": NaN
+  }
+ },
+ "pop_q": [
+  10.0,
+  41.0,
+  123.0
+ ],
+ "by_item_pop": {
+  "Q1": {
+   "n": 421,
+   "share": 0.2511933174224344,
+   "HR": 0.026128266033254157,
+   "NDCG": 0.011840732948262347
+  },
+  "Q2": {
+   "n": 426,
+   "share": 0.2541766109785203,
+   "HR": 0.11502347417840375,
+   "NDCG": 0.05592065954197323
+  },
+  "Q3": {
+   "n": 412,
+   "share": 0.2458233890214797,
+   "HR": 0.20388349514563106,
+   "NDCG": 0.10242688466356398
+  },
+  "Q4": {
+   "n": 417,
+   "share": 0.24880668257756564,
+   "HR": 0.5227817745803357,
+   "NDCG": 0.32431546306646303
+  }
+ },
+ "rec_pop_quartile_share": [
+  0.012052505966587112,
+  0.011634844868735084,
+  0.051073985680190934,
+  0.9252386634844869
+ ],
+ "alpha_cf": {
+  "warm_mean": 0.13573278486728668,
+  "warm_std": 0.17811301350593567,
+  "cold_mean": 0.24092398583889008,
+  "cold_std": 0.2267417460680008,
+  "top10_mean": 0.0860079973936081
+ },
+ "alpha_corr_pop": 0.06930975313315553,
+ "latency_ms": {
+  "mean": 10.729172000010294,
+  "p95": 11.295760000029986
+ },
+ "example_user": {
+  "user": 21,
+  "history": [
+   "Electronic",
+   "The Decemberists",
+   "Bloc Party",
+   "Modest Mouse",
+   "Lokua Kanza",
+   "New Order"
+  ],
+  "recs": [
+   "DeVotchKa",
+   "Alphabeat",
+   "Thievery Corporation",
+   "Pink Floyd",
+   "Shania Twain",
+   "Marisa Monte",
+   "Aidan Baker & thisquietarmy",
+   "Enigma"
+  ],
+  "test": "Kelly Rowland",
+  "rank": 131
+ },
+ "cold_examples": [
+  {
+   "item": "Dezerter",
+   "nb": [
+    "SunSay",
+    "Lazzich",
+    "Juelz Santana & Lil Wayne",
+    "Soulthrow",
+    "From a Second Story Window"
+   ],
+   "sim": [
+    0.952,
+    0.944,
+    0.928,
+    0.887,
+    0.887
+   ]
+  },
+  {
+   "item": "Rednex",
+   "nb": [
+    "Dire Straits",
+    "Angerfist",
+    "Social Distortion",
+    "Ian Van Dahl",
+    "19"
+   ],
+   "sim": [
+    0.992,
+    0.991,
+    0.988,
+    0.988,
+    0.987
+   ]
+  },
+  {
+   "item": "Art of Noise",
+   "nb": [
+    "M. Pokora",
+    "Daisuke Miyatani",
+    "Lauki",
+    "Savage Garden",
+    "Late of the Pier"
+   ],
+   "sim": [
+    0.983,
+    0.964,
+    0.961,
+    0.959,
+    0.955
+   ]
+  },
+  {
+   "item": "Gothminister",
+   "nb": [
+    "Pride and Fall",
+    "Sex Pistols",
+    "Marta Sánchez",
+    "Mindless Self Indulgence",
+    "Drake"
+   ],
+   "sim": [
+    0.986,
+    0.985,
+    0.985,
+    0.984,
+    0.983
+   ]
+  }
+ ]
+}

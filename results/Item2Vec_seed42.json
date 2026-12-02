@@ -1,0 +1,44 @@
+{
+  "name": "Item2Vec",
+  "config": {
+    "model": "item2vec",
+    "dim": 64,
+    "p_drop": 0.3,
+    "lr": 0.001,
+    "weight_decay": 1e-05,
+    "batch_size": 1024,
+    "epochs": 60,
+    "patience": 5,
+    "n_neg": 4,
+    "loss": "bpr",
+    "fusion": "attention",
+    "use_cf": true,
+    "use_content": true,
+    "ssl_epochs": 20,
+    "ssl_tau": 0.2,
+    "grad_clip": 5.0,
+    "n_layers": 3,
+    "k": 10,
+    "n_candidates": 100,
+    "eval_mode": "full",
+    "seed": 42,
+    "tag": "Item2Vec",
+    "extra": {}
+  },
+  "train_seconds": 26.0,
+  "test": {
+    "HR@10": 0.09964200477326969,
+    "NDCG@10": 0.04875182429390159,
+    "MRR": 0.04350485918831409,
+    "Coverage@10": 0.060125895376600826,
+    "Novelty@10": 8.968733935076079
+  },
+  "cold": {
+    "HR@10": 0.06735751295336788,
+    "NDCG@10": 0.027264703425457972,
+    "MRR": 0.023986832023683853,
+    "Coverage@10": 0.008465378771434773,
+    "Novelty@10": 16.092550696570957
+  },
+  "history": []
+}

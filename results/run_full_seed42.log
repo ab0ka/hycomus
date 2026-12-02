@@ -1,0 +1,348 @@
+Құрылғы: cpu | seeds: [42]
+Last.fm-2k жүктелді: 92834 жол
+Деректер: 1869 пайдаланушы, 4607 объект, 65271 оқыту жолы, 304 белгі
+=== Popularity (seed=42) ===
+  тест: {'HR@10': 0.0865, 'NDCG@10': 0.0474, 'MRR': 0.0438, 'Coverage@10': 0.0065, 'Novelty@10': 7.4319}
+=== ItemKNN (seed=42) ===
+  тест: {'HR@10': 0.2488, 'NDCG@10': 0.1512, 'MRR': 0.1357, 'Coverage@10': 0.3842, 'Novelty@10': 9.5948}
+=== Item2Vec (seed=42) ===
+  тест: {'HR@10': 0.0996, 'NDCG@10': 0.0488, 'MRR': 0.0435, 'Coverage@10': 0.0601, 'Novelty@10': 8.9687}
+=== BPR-MF (seed=42) ===
+F:\02-Study\курсовой\hycomus\src\train.py:278: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:821.)
+  tot += float(loss)
+  эпоха  1 | loss 0.6837 | val NDCG@10 0.3118
+  эпоха  2 | loss 0.6438 | val NDCG@10 0.3400
+  эпоха  3 | loss 0.5263 | val NDCG@10 0.3630
+  эпоха  4 | loss 0.4102 | val NDCG@10 0.3848
+  эпоха  5 | loss 0.3471 | val NDCG@10 0.4018
+  эпоха  6 | loss 0.3107 | val NDCG@10 0.4197
+  эпоха  7 | loss 0.2843 | val NDCG@10 0.4284
+  эпоха  8 | loss 0.2619 | val NDCG@10 0.4387
+  эпоха  9 | loss 0.2449 | val NDCG@10 0.4472
+  эпоха 10 | loss 0.2303 | val NDCG@10 0.4604
+  эпоха 11 | loss 0.2175 | val NDCG@10 0.4697
+  эпоха 12 | loss 0.2070 | val NDCG@10 0.4761
+  эпоха 13 | loss 0.1986 | val NDCG@10 0.4839
+  эпоха 14 | loss 0.1886 | val NDCG@10 0.4876
+  эпоха 15 | loss 0.1816 | val NDCG@10 0.4923
+  эпоха 16 | loss 0.1747 | val NDCG@10 0.4967
+  эпоха 17 | loss 0.1700 | val NDCG@10 0.5029
+  эпоха 18 | loss 0.1624 | val NDCG@10 0.5036
+  эпоха 19 | loss 0.1594 | val NDCG@10 0.5067
+  эпоха 20 | loss 0.1546 | val NDCG@10 0.5110
+  эпоха 21 | loss 0.1502 | val NDCG@10 0.5127
+  эпоха 22 | loss 0.1465 | val NDCG@10 0.5134
+  эпоха 23 | loss 0.1428 | val NDCG@10 0.5169
+  эпоха 24 | loss 0.1394 | val NDCG@10 0.5219
+  эпоха 25 | loss 0.1372 | val NDCG@10 0.5249
+  эпоха 26 | loss 0.1331 | val NDCG@10 0.5293
+  эпоха 27 | loss 0.1302 | val NDCG@10 0.5288
+  эпоха 28 | loss 0.1282 | val NDCG@10 0.5289
+  эпоха 29 | loss 0.1257 | val NDCG@10 0.5331
+  эпоха 30 | loss 0.1237 | val NDCG@10 0.5374
+  эпоха 31 | loss 0.1212 | val NDCG@10 0.5350
+  эпоха 32 | loss 0.1195 | val NDCG@10 0.5389
+  эпоха 33 | loss 0.1186 | val NDCG@10 0.5402
+  эпоха 34 | loss 0.1148 | val NDCG@10 0.5393
+  эпоха 35 | loss 0.1146 | val NDCG@10 0.5415
+  эпоха 36 | loss 0.1126 | val NDCG@10 0.5467
+  эпоха 37 | loss 0.1102 | val NDCG@10 0.5479
+  эпоха 38 | loss 0.1095 | val NDCG@10 0.5466
+  эпоха 39 | loss 0.1081 | val NDCG@10 0.5492
+  эпоха 40 | loss 0.1063 | val NDCG@10 0.5526
+  эпоха 41 | loss 0.1055 | val NDCG@10 0.5524
+  эпоха 42 | loss 0.1042 | val NDCG@10 0.5553
+  эпоха 43 | loss 0.1026 | val NDCG@10 0.5553
+  эпоха 44 | loss 0.1020 | val NDCG@10 0.5583
+  эпоха 45 | loss 0.1012 | val NDCG@10 0.5586
+  эпоха 46 | loss 0.0997 | val NDCG@10 0.5590
+  эпоха 47 | loss 0.0996 | val NDCG@10 0.5604
+  эпоха 48 | loss 0.0973 | val NDCG@10 0.5651
+  эпоха 49 | loss 0.0963 | val NDCG@10 0.5662
+  эпоха 50 | loss 0.0957 | val NDCG@10 0.5667
+  эпоха 51 | loss 0.0951 | val NDCG@10 0.5680
+  эпоха 52 | loss 0.0944 | val NDCG@10 0.5676
+  эпоха 53 | loss 0.0934 | val NDCG@10 0.5728
+  эпоха 54 | loss 0.0928 | val NDCG@10 0.5709
+  эпоха 55 | loss 0.0921 | val NDCG@10 0.5704
+  эпоха 56 | loss 0.0911 | val NDCG@10 0.5719
+  эпоха 57 | loss 0.0909 | val NDCG@10 0.5733
+  эпоха 58 | loss 0.0901 | val NDCG@10 0.5738
+  эпоха 59 | loss 0.0899 | val NDCG@10 0.5721
+  эпоха 60 | loss 0.0892 | val NDCG@10 0.5727
+  тест: {'HR@10': 0.2578, 'NDCG@10': 0.1508, 'MRR': 0.1317, 'Coverage@10': 0.1695, 'Novelty@10': 9.1092}
+=== LightGCN (seed=42) ===
+F:\02-Study\курсовой\hycomus\src\models\neural.py:53: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:214.)
+  u = torch.as_tensor(train["user"].to_numpy(), dtype=torch.long)
+F:\02-Study\курсовой\hycomus\src\models\neural.py:60: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\aten\src\ATen\Context.cpp:923.)
+  return torch.sparse_coo_tensor(torch.stack([rows, cols]), vals, (n, n)).coalesce()
+  эпоха  1 | loss 0.6848 | val NDCG@10 0.3114
+  эпоха  2 | loss 0.5928 | val NDCG@10 0.3214
+  эпоха  3 | loss 0.4404 | val NDCG@10 0.3449
+  эпоха  4 | loss 0.3609 | val NDCG@10 0.3645
+  эпоха  5 | loss 0.3224 | val NDCG@10 0.3806
+  эпоха  6 | loss 0.2988 | val NDCG@10 0.3959
+  эпоха  7 | loss 0.2810 | val NDCG@10 0.4034
+  эпоха  8 | loss 0.2683 | val NDCG@10 0.4148
+  эпоха  9 | loss 0.2578 | val NDCG@10 0.4233
+  эпоха 10 | loss 0.2488 | val NDCG@10 0.4318
+  эпоха 11 | loss 0.2416 | val NDCG@10 0.4390
+  эпоха 12 | loss 0.2350 | val NDCG@10 0.4455
+  эпоха 13 | loss 0.2300 | val NDCG@10 0.4526
+  эпоха 14 | loss 0.2245 | val NDCG@10 0.4565
+  эпоха 15 | loss 0.2202 | val NDCG@10 0.4592
+  эпоха 16 | loss 0.2174 | val NDCG@10 0.4628
+  эпоха 17 | loss 0.2137 | val NDCG@10 0.4664
+  эпоха 18 | loss 0.2098 | val NDCG@10 0.4702
+  эпоха 19 | loss 0.2088 | val NDCG@10 0.4743
+  эпоха 20 | loss 0.2044 | val NDCG@10 0.4765
+  эпоха 21 | loss 0.2034 | val NDCG@10 0.4779
+  эпоха 22 | loss 0.2004 | val NDCG@10 0.4814
+  эпоха 23 | loss 0.2002 | val NDCG@10 0.4834
+  эпоха 24 | loss 0.1985 | val NDCG@10 0.4841
+  эпоха 25 | loss 0.1967 | val NDCG@10 0.4863
+  эпоха 26 | loss 0.1953 | val NDCG@10 0.4873
+  эпоха 27 | loss 0.1938 | val NDCG@10 0.4875
+  эпоха 28 | loss 0.1931 | val NDCG@10 0.4880
+  эпоха 29 | loss 0.1918 | val NDCG@10 0.4911
+  эпоха 30 | loss 0.1914 | val NDCG@10 0.4911
+  эпоха 31 | loss 0.1908 | val NDCG@10 0.4911
+  эпоха 32 | loss 0.1895 | val NDCG@10 0.4924
+  эпоха 33 | loss 0.1895 | val NDCG@10 0.4940
+  эпоха 34 | loss 0.1885 | val NDCG@10 0.4946
+  эпоха 35 | loss 0.1876 | val NDCG@10 0.4945
+  эпоха 36 | loss 0.1867 | val NDCG@10 0.4968
+  эпоха 37 | loss 0.1857 | val NDCG@10 0.4972
+  эпоха 38 | loss 0.1857 | val NDCG@10 0.4968
+  эпоха 39 | loss 0.1854 | val NDCG@10 0.4984
+  эпоха 40 | loss 0.1851 | val NDCG@10 0.4989
+  эпоха 41 | loss 0.1844 | val NDCG@10 0.5008
+  эпоха 42 | loss 0.1845 | val NDCG@10 0.5006
+  эпоха 43 | loss 0.1843 | val NDCG@10 0.5003
+  эпоха 44 | loss 0.1839 | val NDCG@10 0.5013
+  эпоха 45 | loss 0.1842 | val NDCG@10 0.5037
+  эпоха 46 | loss 0.1825 | val NDCG@10 0.5041
+  эпоха 47 | loss 0.1821 | val NDCG@10 0.5034
+  эпоха 48 | loss 0.1817 | val NDCG@10 0.5043
+  эпоха 49 | loss 0.1813 | val NDCG@10 0.5048
+  эпоха 50 | loss 0.1813 | val NDCG@10 0.5055
+  эпоха 51 | loss 0.1816 | val NDCG@10 0.5062
+  эпоха 52 | loss 0.1813 | val NDCG@10 0.5059
+  эпоха 53 | loss 0.1810 | val NDCG@10 0.5057
+  эпоха 54 | loss 0.1802 | val NDCG@10 0.5058
+  эпоха 55 | loss 0.1808 | val NDCG@10 0.5063
+  эпоха 56 | loss 0.1805 | val NDCG@10 0.5065
+  эпоха 57 | loss 0.1800 | val NDCG@10 0.5079
+  эпоха 58 | loss 0.1805 | val NDCG@10 0.5091
+  эпоха 59 | loss 0.1805 | val NDCG@10 0.5091
+  эпоха 60 | loss 0.1803 | val NDCG@10 0.5083
+  тест: {'HR@10': 0.1909, 'NDCG@10': 0.1141, 'MRR': 0.1038, 'Coverage@10': 0.0721, 'Novelty@10': 8.5285}
+=== HyCoMus (seed=42) ===
+  SSL алдын ала оқыту аяқталды, соңғы InfoNCE = 4.7903
+  эпоха  1 | loss 0.4218 | val NDCG@10 0.2759
+  эпоха  2 | loss 0.3607 | val NDCG@10 0.4373
+  эпоха  3 | loss 0.1946 | val NDCG@10 0.5209
+  эпоха  4 | loss 0.1474 | val NDCG@10 0.5394
+  эпоха  5 | loss 0.1290 | val NDCG@10 0.5434
+  эпоха  6 | loss 0.1190 | val NDCG@10 0.5385
+  эпоха  7 | loss 0.1113 | val NDCG@10 0.5526
+  эпоха  8 | loss 0.1034 | val NDCG@10 0.5569
+  эпоха  9 | loss 0.0981 | val NDCG@10 0.5571
+  эпоха 10 | loss 0.0938 | val NDCG@10 0.5586
+  эпоха 11 | loss 0.0906 | val NDCG@10 0.5771
+  эпоха 12 | loss 0.0850 | val NDCG@10 0.5699
+  эпоха 13 | loss 0.0838 | val NDCG@10 0.5702
+  эпоха 14 | loss 0.0796 | val NDCG@10 0.5631
+  эпоха 15 | loss 0.0776 | val NDCG@10 0.5718
+  эпоха 16 | loss 0.0745 | val NDCG@10 0.5648
+  early stopping (16 эпоха)
+  тест: {'HR@10': 0.2249, 'NDCG@10': 0.1298, 'MRR': 0.1152, 'Coverage@10': 0.2835, 'Novelty@10': 9.5167}
+=== HyCoMus-BCE (seed=42) ===
+  SSL алдын ала оқыту аяқталды, соңғы InfoNCE = 4.7903
+  эпоха  1 | loss 0.4196 | val NDCG@10 0.2566
+  эпоха  2 | loss 0.3599 | val NDCG@10 0.3402
+  эпоха  3 | loss 0.2770 | val NDCG@10 0.5102
+  эпоха  4 | loss 0.2334 | val NDCG@10 0.5377
+  эпоха  5 | loss 0.2162 | val NDCG@10 0.5460
+  эпоха  6 | loss 0.2064 | val NDCG@10 0.5476
+  эпоха  7 | loss 0.1985 | val NDCG@10 0.5623
+  эпоха  8 | loss 0.1909 | val NDCG@10 0.5697
+  эпоха  9 | loss 0.1853 | val NDCG@10 0.5656
+  эпоха 10 | loss 0.1797 | val NDCG@10 0.5730
+  эпоха 11 | loss 0.1757 | val NDCG@10 0.5826
+  эпоха 12 | loss 0.1711 | val NDCG@10 0.5805
+  эпоха 13 | loss 0.1673 | val NDCG@10 0.5835
+  эпоха 14 | loss 0.1615 | val NDCG@10 0.5879
+  эпоха 15 | loss 0.1584 | val NDCG@10 0.5885
+  эпоха 16 | loss 0.1555 | val NDCG@10 0.5824
+  эпоха 17 | loss 0.1523 | val NDCG@10 0.5915
+  эпоха 18 | loss 0.1491 | val NDCG@10 0.5861
+  эпоха 19 | loss 0.1479 | val NDCG@10 0.5855
+  эпоха 20 | loss 0.1432 | val NDCG@10 0.5894
+  эпоха 21 | loss 0.1402 | val NDCG@10 0.5811
+  эпоха 22 | loss 0.1380 | val NDCG@10 0.5837
+  early stopping (22 эпоха)
+  тест: {'HR@10': 0.2506, 'NDCG@10': 0.1488, 'MRR': 0.1323, 'Coverage@10': 0.3215, 'Novelty@10': 9.5741}
+=== HyCoMus-CFonly (seed=42) ===
+  эпоха  1 | loss 0.6931 | val NDCG@10 0.0449
+  эпоха  2 | loss 0.6932 | val NDCG@10 0.0441
+  эпоха  3 | loss 0.6932 | val NDCG@10 0.0441
+  эпоха  4 | loss 0.6931 | val NDCG@10 0.0441
+  эпоха  5 | loss 0.6932 | val NDCG@10 0.0436
+  эпоха  6 | loss 0.6932 | val NDCG@10 0.0441
+  early stopping (6 эпоха)
+  тест: {'HR@10': 0.0036, 'NDCG@10': 0.0014, 'MRR': 0.0023, 'Coverage@10': 0.8821, 'Novelty@10': 12.8921}
+=== HyCoMus-ContentOnly (seed=42) ===
+  SSL алдын ала оқыту аяқталды, соңғы InfoNCE = 4.7519
+  эпоха  1 | loss 0.4183 | val NDCG@10 0.2686
+  эпоха  2 | loss 0.3367 | val NDCG@10 0.4504
+  эпоха  3 | loss 0.1784 | val NDCG@10 0.5190
+  эпоха  4 | loss 0.1422 | val NDCG@10 0.5325
+  эпоха  5 | loss 0.1263 | val NDCG@10 0.5456
+  эпоха  6 | loss 0.1168 | val NDCG@10 0.5427
+  эпоха  7 | loss 0.1075 | val NDCG@10 0.5555
+  эпоха  8 | loss 0.1010 | val NDCG@10 0.5477
+  эпоха  9 | loss 0.0968 | val NDCG@10 0.5543
+  эпоха 10 | loss 0.0923 | val NDCG@10 0.5667
+  эпоха 11 | loss 0.0878 | val NDCG@10 0.5628
+  эпоха 12 | loss 0.0855 | val NDCG@10 0.5677
+  эпоха 13 | loss 0.0817 | val NDCG@10 0.5675
+  эпоха 14 | loss 0.0781 | val NDCG@10 0.5576
+  эпоха 15 | loss 0.0761 | val NDCG@10 0.5681
+  эпоха 16 | loss 0.0731 | val NDCG@10 0.5699
+  эпоха 17 | loss 0.0721 | val NDCG@10 0.5664
+  эпоха 18 | loss 0.0692 | val NDCG@10 0.5706
+  эпоха 19 | loss 0.0690 | val NDCG@10 0.5749
+  эпоха 20 | loss 0.0665 | val NDCG@10 0.5815
+  эпоха 21 | loss 0.0664 | val NDCG@10 0.5609
+  эпоха 22 | loss 0.0627 | val NDCG@10 0.5691
+  эпоха 23 | loss 0.0627 | val NDCG@10 0.5696
+  эпоха 24 | loss 0.0617 | val NDCG@10 0.5734
+  эпоха 25 | loss 0.0603 | val NDCG@10 0.5764
+  early stopping (25 эпоха)
+  тест: {'HR@10': 0.2494, 'NDCG@10': 0.1447, 'MRR': 0.1267, 'Coverage@10': 0.3382, 'Novelty@10': 9.7532}
+=== HyCoMus-Concat (seed=42) ===
+  SSL алдын ала оқыту аяқталды, соңғы InfoNCE = 4.7651
+  эпоха  1 | loss 0.4256 | val NDCG@10 0.2738
+  эпоха  2 | loss 0.3234 | val NDCG@10 0.4460
+  эпоха  3 | loss 0.1741 | val NDCG@10 0.5084
+  эпоха  4 | loss 0.1385 | val NDCG@10 0.5241
+  эпоха  5 | loss 0.1237 | val NDCG@10 0.5468
+  эпоха  6 | loss 0.1147 | val NDCG@10 0.5435
+  эпоха  7 | loss 0.1045 | val NDCG@10 0.5492
+  эпоха  8 | loss 0.0957 | val NDCG@10 0.5572
+  эпоха  9 | loss 0.0907 | val NDCG@10 0.5498
+  эпоха 10 | loss 0.0847 | val NDCG@10 0.5614
+  эпоха 11 | loss 0.0805 | val NDCG@10 0.5664
+  эпоха 12 | loss 0.0748 | val NDCG@10 0.5651
+  эпоха 13 | loss 0.0701 | val NDCG@10 0.5726
+  эпоха 14 | loss 0.0661 | val NDCG@10 0.5803
+  эпоха 15 | loss 0.0620 | val NDCG@10 0.5838
+  эпоха 16 | loss 0.0572 | val NDCG@10 0.5913
+  эпоха 17 | loss 0.0541 | val NDCG@10 0.5905
+  эпоха 18 | loss 0.0498 | val NDCG@10 0.5873
+  эпоха 19 | loss 0.0464 | val NDCG@10 0.5831
+  эпоха 20 | loss 0.0435 | val NDCG@10 0.5887
+  эпоха 21 | loss 0.0413 | val NDCG@10 0.5651
+  early stopping (21 эпоха)
+  тест: {'HR@10': 0.2422, 'NDCG@10': 0.1415, 'MRR': 0.1249, 'Coverage@10': 0.3301, 'Novelty@10': 9.5165}
+=== HyCoMus-noSSL (seed=42) ===
+  эпоха  1 | loss 0.4227 | val NDCG@10 0.2531
+  эпоха  2 | loss 0.3828 | val NDCG@10 0.2776
+  эпоха  3 | loss 0.3613 | val NDCG@10 0.3278
+  эпоха  4 | loss 0.2745 | val NDCG@10 0.4658
+  эпоха  5 | loss 0.1791 | val NDCG@10 0.5105
+  эпоха  6 | loss 0.1449 | val NDCG@10 0.5297
+  эпоха  7 | loss 0.1262 | val NDCG@10 0.5378
+  эпоха  8 | loss 0.1146 | val NDCG@10 0.5473
+  эпоха  9 | loss 0.1038 | val NDCG@10 0.5468
+  эпоха 10 | loss 0.0949 | val NDCG@10 0.5648
+  эпоха 11 | loss 0.0904 | val NDCG@10 0.5726
+  эпоха 12 | loss 0.0837 | val NDCG@10 0.5702
+  эпоха 13 | loss 0.0801 | val NDCG@10 0.5655
+  эпоха 14 | loss 0.0773 | val NDCG@10 0.5779
+  эпоха 15 | loss 0.0712 | val NDCG@10 0.5863
+  эпоха 16 | loss 0.0695 | val NDCG@10 0.5858
+  эпоха 17 | loss 0.0674 | val NDCG@10 0.5737
+  эпоха 18 | loss 0.0643 | val NDCG@10 0.5805
+  эпоха 19 | loss 0.0626 | val NDCG@10 0.5776
+  эпоха 20 | loss 0.0600 | val NDCG@10 0.5810
+  early stopping (20 эпоха)
+  тест: {'HR@10': 0.2578, 'NDCG@10': 0.1482, 'MRR': 0.1286, 'Coverage@10': 0.3427, 'Novelty@10': 9.6644}
+=== HyCoMus-d32 (seed=42) ===
+  SSL алдын ала оқыту аяқталды, соңғы InfoNCE = 4.7904
+  эпоха  1 | loss 0.4257 | val NDCG@10 0.2544
+  эпоха  2 | loss 0.3806 | val NDCG@10 0.3074
+  эпоха  3 | loss 0.2693 | val NDCG@10 0.4891
+  эпоха  4 | loss 0.1699 | val NDCG@10 0.5220
+  эпоха  5 | loss 0.1448 | val NDCG@10 0.5239
+  эпоха  6 | loss 0.1302 | val NDCG@10 0.5394
+  эпоха  7 | loss 0.1212 | val NDCG@10 0.5445
+  эпоха  8 | loss 0.1101 | val NDCG@10 0.5587
+  эпоха  9 | loss 0.1049 | val NDCG@10 0.5573
+  эпоха 10 | loss 0.1000 | val NDCG@10 0.5565
+  эпоха 11 | loss 0.0947 | val NDCG@10 0.5638
+  эпоха 12 | loss 0.0905 | val NDCG@10 0.5609
+  эпоха 13 | loss 0.0882 | val NDCG@10 0.5611
+  эпоха 14 | loss 0.0852 | val NDCG@10 0.5617
+  эпоха 15 | loss 0.0830 | val NDCG@10 0.5681
+  эпоха 16 | loss 0.0790 | val NDCG@10 0.5635
+  эпоха 17 | loss 0.0784 | val NDCG@10 0.5741
+  эпоха 18 | loss 0.0764 | val NDCG@10 0.5768
+  эпоха 19 | loss 0.0736 | val NDCG@10 0.5624
+  эпоха 20 | loss 0.0709 | val NDCG@10 0.5775
+  эпоха 21 | loss 0.0709 | val NDCG@10 0.5712
+  эпоха 22 | loss 0.0675 | val NDCG@10 0.5720
+  эпоха 23 | loss 0.0681 | val NDCG@10 0.5653
+  эпоха 24 | loss 0.0650 | val NDCG@10 0.5695
+  эпоха 25 | loss 0.0649 | val NDCG@10 0.5812
+  эпоха 26 | loss 0.0634 | val NDCG@10 0.5819
+  эпоха 27 | loss 0.0616 | val NDCG@10 0.5869
+  эпоха 28 | loss 0.0605 | val NDCG@10 0.5729
+  эпоха 29 | loss 0.0610 | val NDCG@10 0.5715
+  эпоха 30 | loss 0.0591 | val NDCG@10 0.5712
+  эпоха 31 | loss 0.0580 | val NDCG@10 0.5715
+  эпоха 32 | loss 0.0576 | val NDCG@10 0.5722
+  early stopping (32 эпоха)
+  тест: {'HR@10': 0.2446, 'NDCG@10': 0.147, 'MRR': 0.1316, 'Coverage@10': 0.3423, 'Novelty@10': 9.686}
+=== HyCoMus-d128 (seed=42) ===
+  SSL алдын ала оқыту аяқталды, соңғы InfoNCE = 4.7637
+  эпоха  1 | loss 0.4166 | val NDCG@10 0.2599
+  эпоха  2 | loss 0.3249 | val NDCG@10 0.4745
+  эпоха  3 | loss 0.1741 | val NDCG@10 0.5252
+  эпоха  4 | loss 0.1379 | val NDCG@10 0.5385
+  эпоха  5 | loss 0.1224 | val NDCG@10 0.5463
+  эпоха  6 | loss 0.1101 | val NDCG@10 0.5437
+  эпоха  7 | loss 0.1031 | val NDCG@10 0.5496
+  эпоха  8 | loss 0.0981 | val NDCG@10 0.5492
+  эпоха  9 | loss 0.0908 | val NDCG@10 0.5549
+  эпоха 10 | loss 0.0868 | val NDCG@10 0.5501
+  эпоха 11 | loss 0.0834 | val NDCG@10 0.5653
+  эпоха 12 | loss 0.0799 | val NDCG@10 0.5584
+  эпоха 13 | loss 0.0763 | val NDCG@10 0.5777
+  эпоха 14 | loss 0.0726 | val NDCG@10 0.5709
+  эпоха 15 | loss 0.0705 | val NDCG@10 0.5683
+  эпоха 16 | loss 0.0683 | val NDCG@10 0.5625
+  эпоха 17 | loss 0.0670 | val NDCG@10 0.5634
+  эпоха 18 | loss 0.0640 | val NDCG@10 0.5727
+  early stopping (18 эпоха)
+  тест: {'HR@10': 0.2351, 'NDCG@10': 0.1386, 'MRR': 0.1231, 'Coverage@10': 0.2867, 'Novelty@10': 9.4791}
+
+Модель                        HR@10       NDCG@10           MRR   Coverage@10    Novelty@10  cold_NDCG@10
+---------------------------------------------------------------------------------------------------------
+Popularity                    0.086         0.047         0.044         0.006         7.432         0.016
+ItemKNN                       0.249         0.151         0.136         0.384         9.595         0.016
+Item2Vec                      0.100         0.049         0.043         0.060         8.969         0.027
+BPR-MF                        0.258         0.151         0.132         0.170         9.109         0.016
+LightGCN                      0.191         0.114         0.104         0.072         8.528         0.016
+HyCoMus                       0.225         0.130         0.115         0.283         9.517         0.123
+HyCoMus-BCE                   0.251         0.149         0.132         0.322         9.574         0.116
+HyCoMus-CFonly                0.004         0.001         0.002         0.882        12.892         0.018
+HyCoMus-ContentOnly           0.249         0.145         0.127         0.338         9.753         0.112
+HyCoMus-Concat                0.242         0.141         0.125         0.330         9.517         0.127
+HyCoMus-noSSL                 0.258         0.148         0.129         0.343         9.664         0.151
+HyCoMus-d32                   0.245         0.147         0.132         0.342         9.686         0.124
+HyCoMus-d128                  0.235         0.139         0.123         0.287         9.479         0.136
+
+Нәтижелер: F:\02-Study\курсовой\hycomus\results\summary.json
